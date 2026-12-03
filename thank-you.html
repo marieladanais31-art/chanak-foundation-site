@@ -14,6 +14,7 @@
 
 <title>Gracias por tu donación | Thank You | Chanak Foundation</title>
 <meta name="robots" content="noindex">
+<link rel="canonical" href="https://chanakfoundation.org/thank-you">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -160,7 +161,7 @@
     <button type="button" data-lang-btn="es" class="active" onclick="setLang('es')">Español</button>
     <button type="button" data-lang-btn="en" onclick="setLang('en')">English</button>
   </div>
-</header>
+<nav aria-label="Donate"><a href="/donate" style="background-color:#C9A84C;color:#fff;padding:8px 16px;border-radius:4px;font-weight:bold;">Donate / Donar</a></nav></header>
 
 <main>
   <div class="card">
@@ -169,6 +170,7 @@
     <div data-lang-block data-lang="es" class="active">
       <div class="eyebrow">Donación confirmada</div>
       <h1>Gracias por tu generosidad</h1>
+      <p class="gift-detail" aria-live="polite"></p>
       <p>Hemos recibido tu donación correctamente. Tu aporte apoya los programas benéficos de Chanak Foundation, incluidos el Fondo de Becas Académicas y Acceso Educativo, la Formación Docente y los Community Learning Hubs.</p>
       <p>En breve recibirás por correo electrónico el recibo de Stripe con el detalle de tu transacción. Como organización 501(c)(3) en Estados Unidos, tu donación puede ser deducible de impuestos según tu situación fiscal; conserva ese recibo para tu declaración.</p>
       <div class="verse">
@@ -184,6 +186,7 @@
     <div data-lang-block data-lang="en">
       <div class="eyebrow">Donation confirmed</div>
       <h1>Thank you for your generosity</h1>
+      <p class="gift-detail" aria-live="polite"></p>
       <p>We've successfully received your donation. Your gift supports Chanak Foundation's charitable programs, including Academic Scholarships & Educational Access, Teacher Mentorship, and Community Learning Hubs.</p>
       <p>You'll shortly receive a Stripe receipt by email with the details of your transaction. As a U.S. 501(c)(3) organization, your donation may be tax-deductible depending on your situation; please keep that receipt for your records.</p>
       <div class="verse">
@@ -226,11 +229,12 @@
     var saved = null;
     try { saved = localStorage.getItem('chanak_lang'); } catch(e) {}
     if (!saved) {
-      saved = (navigator.language || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es';
+      saved = 'en';
     }
     setLang(saved);
   })();
 </script>
 
+<script src="/assets/thanks.js?v=1" defer></script>
 </body>
 </html>

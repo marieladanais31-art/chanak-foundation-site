@@ -1,6 +1,10 @@
-.claude/
-ads/
-REVISAR.md
-supabase/
-content/
 *.pdf
+.claude/
+.env.example
+REVISAR.md
+ads/
+content/
+docs/
+scripts/
+supabase/
+tests/

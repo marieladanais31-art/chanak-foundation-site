@@ -1,2 +1,5 @@
 .claude/
 content/*.pdf
+.env
+.env.local
+.env*.local
