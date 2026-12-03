@@ -9,12 +9,12 @@ const state = {
   timerInterval: null,
   showAnswer: false,
   resumeData: {
-    fullName: "Mateo Rodriguez",
-    phone: "(407) 555-0192",
-    email: "mateo.rodriguez@email.com",
+    fullName: "Student A",
+    phone: "(000) 000-0000",
+    email: "student@example.com",
     city: "St. Cloud, FL",
     headline: "Motivated High School Junior seeking first customer service or volunteer opportunity",
-    educationSchool: "St. Cloud High School",
+    educationSchool: "Partner School",
     educationGrade: "11th Grade · Expected Graduation May 2028",
     educationGpa: "GPA: 3.6 / 4.0 · Honors English & Computer Science",
     skills: "Bilingual (English/Spanish), Punctual, Fast Learner, POS Cash Handling, Teamwork, Google Docs/Sheets",
@@ -39,7 +39,7 @@ const state = {
     whyInterested: "I want to gain hands-on professional work experience and learn how to support customers effectively.",
     whyCompany: "Your team is known across St. Cloud for exceptional service, and I want to contribute to that reputation."
   },
-  certStudentName: "Mateo Rodriguez"
+  certStudentName: "Student A"
 };
 
 // UI Translations Dictionary

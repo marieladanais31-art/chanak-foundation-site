@@ -9,7 +9,7 @@
     },
     {
       "source": "/dual-diploma-panama(.*)",
-      "destination": "/scholarships/panama/",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -126,6 +126,45 @@
       "source": "/politica-de-privacidad(.*)",
       "destination": "/privacy.html",
       "permanent": true
+    },
+    {
+      "source": "/scholarships/panama(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/initiatives/panama-educational-assistance(.*)",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(svg|webp|png|jpg|jpeg|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }

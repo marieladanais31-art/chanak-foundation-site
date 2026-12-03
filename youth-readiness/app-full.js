@@ -19,12 +19,12 @@ const state = {
 
   // Resume State
   resumeData: {
-    fullName: "Mateo Rodriguez",
-    phone: "(407) 555-0192",
-    email: "mateo.rodriguez@email.com",
+    fullName: "Student A",
+    phone: "(000) 000-0000",
+    email: "student@example.com",
     city: "St. Cloud, FL",
     headline: "Motivated High School Junior seeking entry-level customer service or volunteer opportunity. Reliable, bilingual, and fast learner.",
-    school: "St. Cloud High School",
+    school: "Partner School",
     grade: "11th Grade · Expected Graduation May 2028",
     gpa: "GPA: 3.7 / 4.0 · Honors English & Computer Science",
     skills: "Bilingual (English/Spanish), POS Register, Problem Solver, Team Collaboration, Punctual, Google Suite",
@@ -80,7 +80,7 @@ const state = {
     overallPresence: 5
   },
 
-  certStudentName: "Mateo Rodriguez"
+  certStudentName: "Student A"
 };
 
 // Web Audio API Sound Synthesizer (Zero External Dependencies)
@@ -1150,7 +1150,7 @@ function setupFacilitatorDashboard() {
   const studentSelect = document.getElementById('evalStudentSelector');
   if (studentSelect) {
     studentSelect.innerHTML = P.cohortStudents.map(s => `
-      <option value="${s.id}">${s.name} (${s.school} · ${s.age} años)</option>
+      <option value="${s.id}">${s.name} (${s.school})</option>
     `).join('');
 
     studentSelect.addEventListener('change', (e) => {
@@ -1174,7 +1174,7 @@ function renderFacilitatorRoster() {
   tbody.innerHTML = P.cohortStudents.map(s => `
     <tr>
       <td><strong>${s.name}</strong></td>
-      <td>${s.age} años</td>
+      <td>—</td>
       <td>${s.school}</td>
       <td>
         <span style="color:#15803D; font-weight:800;">4/4 Sábados</span>

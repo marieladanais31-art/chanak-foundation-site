@@ -19,6 +19,25 @@
   <meta name="twitter:image" content="https://chanakfoundation.org/assets/chanak_logo_embedded.svg">
   <link rel="icon" type="image/svg+xml" href="/assets/chanak_logo_embedded.svg">
   <link rel="manifest" href="/site.webmanifest">
+
+<style>
+.gift-picker{max-width:820px;margin:0 auto;text-align:left}
+.gift-picker fieldset{border:0;margin:0 0 1.5rem;padding:0}
+.gift-picker legend{font-weight:800;color:#0D274D;margin-bottom:.6rem;font-size:1.05rem}
+.gift-dest{display:grid;gap:.75rem}
+.gift-dest label{display:flex;gap:.75rem;align-items:flex-start;border:2px solid #e2e8f0;border-radius:10px;padding:1rem;cursor:pointer;background:#fff}
+.gift-dest input{margin-top:.3rem}
+.gift-dest label:has(input:checked){border-color:#C9A84C;box-shadow:0 0 0 3px rgba(201,168,76,.25)}
+.gift-dest strong{display:block;color:#0D274D}
+.gift-dest small{color:#475569}
+.gift-amounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem}
+.gift-amounts button{font:inherit;font-weight:800;padding:.85rem .5rem;border-radius:8px;border:2px solid #cbd5e1;background:#fff;color:#0D274D;cursor:pointer;min-height:48px}
+.gift-amounts button[aria-pressed="true"]{background:#0D274D;border-color:#0D274D;color:#fff}
+.gift-amounts button:focus-visible,.gift-dest input:focus-visible{outline:3px solid #1B8DBB;outline-offset:2px}
+.gift-summary{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;margin:0 0 1rem;color:#0D274D}
+.gift-picker .cta-row{justify-content:flex-start}
+.gift-legal{font-size:.82rem;color:#475569;margin-top:1rem;line-height:1.5}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -54,6 +73,34 @@
     </div>
   </section>
 
+  <section class="section" id="choose-gift">
+    <div class="container">
+      <div class="gift-picker">
+        <p class="eyebrow" data-i18n-don="gEyebrow">Choose your gift</p>
+        <h2 data-i18n-don="gHeading">Where would you like your gift to go?</h2>
+        <fieldset>
+          <legend data-i18n-don="gDestLegend">Destination</legend>
+          <div class="gift-dest" id="gift-dest">
+            <label><input type="radio" name="dest" value="florida" checked><span><strong data-i18n-don="gDestFl">Florida Community Pilot</strong><small data-i18n-don="gDestFlGoal">Goal: $10,000 · 3-month pilot</small></span></label>
+            <label><input type="radio" name="dest" value="tarragona"><span><strong data-i18n-don="gDestTa">Light in Historic Tarragona, Spain</strong><small data-i18n-don="gDestTaGoal">Goal: $50,000</small></span></label>
+            <label><input type="radio" name="dest" value="general"><span><strong data-i18n-don="gDestGen">Where it is needed most</strong><small data-i18n-don="gDestGenNote">General fund of Chanak TrainUp Education, Inc.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n-don="gAmtLegend">Suggested amount (USD)</legend>
+          <div class="gift-amounts" id="gift-amounts" role="group" aria-label="Suggested amount"></div>
+        </fieldset>
+        <div class="gift-summary" id="gift-summary" aria-live="polite"></div>
+        <div class="cta-row">
+          <a class="btn btn-gold" id="gift-stripe" href="https://buy.stripe.com/aFa3cwc3v59383ucoq67S06?client_reference_id=florida-community-pilot" target="_blank" rel="noopener noreferrer" data-i18n-don="gStripe">Give with Stripe</a>
+          <a class="btn btn-secondary" id="gift-paypal" href="https://www.paypal.com/us/fundraiser/charity/5860862" target="_blank" rel="noopener" data-i18n-don="paypalBtn">Donate via PayPal Giving Fund</a>
+        </div>
+        <p class="gift-legal" data-i18n-don="gLegal">Gifts are made to Chanak TrainUp Education, Inc., a 501(c)(3) public charity. The suggested amount helps you decide; you confirm the final amount on the secure payment page. Designated gifts are used for the chosen project; if it is fully funded or cannot proceed, funds go to the closest similar charitable purpose.</p>
+      </div>
+    </div>
+  </section>
+
+
   <section class="section" id="official-programs">
     <div class="container">
       <p class="eyebrow">Our Three Pillars</p>
@@ -63,7 +110,7 @@
         <article class="card">
           <div style="font-size:1.75rem;margin-bottom:0.5rem;">🏫</div>
           <h3>Pillar 1 · Community Microschool Network</h3>
-          <p>Our flagship project: small, mastery-based community microschools in Florida, Tarragona (Spain) and Panama, supported by Guide training, learning kits and a STEM virtual-reality lab. Gifts to the Seed Fund help open the first sites.</p>
+          <p>Our flagship project: small, mastery-based community microschools in Florida, Tarragona (Spain) and Panama, supported by Mentor training, learning kits and a STEM virtual-reality lab. Gifts to the Seed Fund help open the first sites.</p>
           <p style="margin-top:0.75rem;"><a href="/microschools/fund/" style="color:#C9A84C;font-weight:bold;">Give to the Microschool Seed Fund &rarr;</a></p>
         </article>
         <article class="card">
@@ -88,7 +135,9 @@
         <h2 data-i18n-don="taxHeading">501(c)(3) Tax-Deductible Giving</h2>
         <p data-i18n-don="taxText1">Your donation to CHANAK TRAINUP EDUCATION INC is tax-deductible to the fullest extent permitted by law in the United States.</p>
         <p data-i18n-don="taxText2">No goods or services were provided in exchange for your donation.</p>
-        <p><strong>EIN: 36-5154011 · 501(c)(3) Tax-Exempt Public Charity recognized by the IRS.</strong></p>
+        <p><strong>EIN: 36-5154011 · IRS 501(c)(3) Public Charity (509(a)(2)).</strong></p>
+        <p class="small">Donations are made to Chanak TrainUp Education, Inc. · UEI T1X3XNBUKSE5 · Florida Non-Profit #N25000012528 · FDACS #CH84302 · Candid Gold Seal 2026</p>
+        <!-- TODO-CPA: confirm exact Florida/FDACS solicitation notice wording with the accountant -->
       </article>
     </div>
   </section>
@@ -152,6 +201,18 @@
     en: {
       title: 'Donate | Support Educational Mission & Hubs in Spain | Chanak Foundation',
       desc: 'Give to Chanak TrainUp Education Inc. and help families access affordable, values-based education, youth life skills, and community learning hubs.',
+      gEyebrow: 'Choose your gift',
+      gHeading: 'Where would you like your gift to go?',
+      gDestLegend: 'Destination',
+      gDestFl: 'Florida Community Pilot',
+      gDestFlGoal: 'Goal: $10,000 · 3-month pilot',
+      gDestTa: 'Light in Historic Tarragona, Spain',
+      gDestTaGoal: 'Goal: $50,000',
+      gDestGen: 'Where it is needed most',
+      gDestGenNote: 'General fund of Chanak TrainUp Education, Inc.',
+      gAmtLegend: 'Suggested amount (USD)',
+      gStripe: 'Give with Stripe',
+      gLegal: 'Gifts are made to Chanak TrainUp Education, Inc., a 501(c)(3) public charity. The suggested amount helps you decide; you confirm the final amount on the secure payment page. Designated gifts are used for the chosen project; if it is fully funded or cannot proceed, funds go to the closest similar charitable purpose.',
       heroEyebrow: 'Community & Faith-Based Education',
       heroHeading: 'Support Values-Based Educational Expansion',
       heroLead: 'Your gift opens doors for families who seek accessible, values-informed education, youth mentorship, and community hubs. Every contribution helps form the next generation of leaders.',
@@ -188,6 +249,18 @@
     es: {
       title: 'Donar | Apoye la Misión Educativa y Centros en España | Chanak Foundation',
       desc: 'Done a CHANAK TRAINUP EDUCATION INC y ayude a familias a acceder a educación basada en valores, Life Skills para jóvenes y centros comunitarios de aprendizaje.',
+      gEyebrow: 'Elija su donación',
+      gHeading: '¿A dónde desea destinar su donación?',
+      gDestLegend: 'Destino',
+      gDestFl: 'Florida Community Pilot',
+      gDestFlGoal: 'Meta: $10,000 · piloto de 3 meses',
+      gDestTa: 'Luz en la Tarragona histórica, España',
+      gDestTaGoal: 'Meta: $50,000',
+      gDestGen: 'Donde más se necesite',
+      gDestGenNote: 'Fondo general de Chanak TrainUp Education, Inc.',
+      gAmtLegend: 'Cantidad sugerida (USD)',
+      gStripe: 'Donar con Stripe',
+      gLegal: 'Las donaciones se hacen a Chanak TrainUp Education, Inc., organización benéfica pública 501(c)(3). La cantidad sugerida le ayuda a decidir; usted confirma el importe final en la página de pago segura. Las donaciones designadas se destinan al proyecto elegido; si ya está financiado o no puede realizarse, los fondos se destinan al fin benéfico similar más cercano.',
       heroEyebrow: 'Educación Comunitaria y con Valores',
       heroHeading: 'Apoye la Expansión Educativa con Propósito',
       heroLead: 'Su donación abre puertas para familias que buscan educación accesible, mentoría juvenil y centros de aprendizaje comunitario. Cada aporte forma a la próxima generación de líderes.',
@@ -239,6 +312,42 @@
 
   window.addEventListener('site:localechange', (e) => apply((e.detail && e.detail.locale) || 'en'));
   apply((window.chanakSiteLocale && window.chanakSiteLocale.getLocale()) || 'en');
+})();
+</script>
+
+<script>
+(function(){
+  var STRIPE='https://buy.stripe.com/aFa3cwc3v59383ucoq67S06';
+  var D={
+    florida:{ref:'florida-community-pilot',amts:[50,150,500,1500,2500,5000]},
+    tarragona:{ref:'tarragona-light-project',amts:[50,250,1000,2500,5000,10000]},
+    general:{ref:'foundation-general',amts:[50,150,500,1000]}
+  };
+  var T={
+    en:{names:{florida:'Florida Community Pilot',tarragona:'Light in Historic Tarragona, Spain',general:'where it is needed most'},sum:function(a,n){return 'Your gift: <strong>$'+a.toLocaleString('en-US')+'</strong> for <strong>'+n+'</strong>. Enter this amount on the secure payment page.';}},
+    es:{names:{florida:'Florida Community Pilot',tarragona:'Luz en la Tarragona histórica, España',general:'donde más se necesite'},sum:function(a,n){return 'Su donación: <strong>$'+a.toLocaleString('es-ES')+'</strong> para <strong>'+n+'</strong>. Introduzca esta cantidad en la página de pago segura.';}}
+  };
+  var dest='florida',amt=D.florida.amts[2];
+  var box=document.getElementById('gift-amounts'),sum=document.getElementById('gift-summary'),st=document.getElementById('gift-stripe');
+  function loc(){var l=(window.chanakSiteLocale&&window.chanakSiteLocale.getLocale&&window.chanakSiteLocale.getLocale())||'en';return T[l]?l:'en';}
+  function render(){
+    var l=loc();
+    box.innerHTML='';
+    D[dest].amts.forEach(function(a){
+      var b=document.createElement('button');b.type='button';b.textContent='$'+a.toLocaleString('en-US');
+      b.setAttribute('aria-pressed',a===amt?'true':'false');
+      b.addEventListener('click',function(){amt=a;render();});
+      box.appendChild(b);
+    });
+    sum.innerHTML=T[l].sum(amt,T[l].names[dest]);
+    st.href=STRIPE+'?client_reference_id='+D[dest].ref;
+  }
+  document.querySelectorAll('input[name="dest"]').forEach(function(r){
+    r.addEventListener('change',function(){dest=r.value;amt=D[dest].amts[Math.min(2,D[dest].amts.length-1)];render();});
+  });
+  st.addEventListener('click',function(){if(window.gtag){gtag('event','donate_click',{event_category:'donation',event_label:'stripe_selector_'+dest,value:amt,currency:'USD'});}});
+  window.addEventListener('site:localechange',render);
+  render();
 })();
 </script>
 </body>

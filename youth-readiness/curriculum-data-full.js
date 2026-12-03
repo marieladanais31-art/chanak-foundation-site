@@ -434,21 +434,21 @@ window.CHANAK_PROGRAM = {
 
   // 15 Sample Cohort Students for Karen's Facilitator Dashboard
   cohortStudents: [
-    { id: 1, name: "Mateo Rodriguez", age: 17, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 94, status: "Graduated" },
-    { id: 2, name: "Sofia Morales", age: 16, school: "Harmony High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 98, status: "Graduated" },
-    { id: 3, name: "Lucas Gomez", age: 17, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 91, status: "Graduated" },
-    { id: 4, name: "Valentina Ortiz", age: 16, school: "Tohopekaliga High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 96, status: "Graduated" },
-    { id: 5, name: "Gabriel Santos", age: 18, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 89, status: "Graduated" },
-    { id: 6, name: "Isabella Cruz", age: 17, school: "Harmony High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 95, status: "Graduated" },
-    { id: 7, name: "Daniel Rivera", age: 16, school: "Chanak Homeschool", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 97, status: "Graduated" },
-    { id: 8, name: "Camila Torres", age: 17, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 92, status: "Graduated" },
-    { id: 9, name: "Sebastian Vega", age: 18, school: "Osceola High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 90, status: "Graduated" },
-    { id: 10, name: "Emma Hernandez", age: 16, school: "Harmony High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 94, status: "Graduated" },
-    { id: 11, name: "Adrian Perez", age: 17, school: "Tohopekaliga High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 88, status: "Graduated" },
-    { id: 12, name: "Mia Castillo", age: 16, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 96, status: "Graduated" },
-    { id: 13, name: "Julian Ramirez", age: 17, school: "Chanak Homeschool", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 99, status: "Graduated" },
-    { id: 14, name: "Elena Fernandez", age: 18, school: "St. Cloud High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 93, status: "Graduated" },
-    { id: 15, name: "David Alvarez", age: 17, school: "Harmony High", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 95, status: "Graduated" }
+    { id: 1, name: "Student A", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 94, status: "Graduated" },
+    { id: 2, name: "Student B", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 98, status: "Graduated" },
+    { id: 3, name: "Student C", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 91, status: "Graduated" },
+    { id: 4, name: "Student D", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 96, status: "Graduated" },
+    { id: 5, name: "Student E", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 89, status: "Graduated" },
+    { id: 6, name: "Student F", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 95, status: "Graduated" },
+    { id: 7, name: "Student G", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 97, status: "Graduated" },
+    { id: 8, name: "Student H", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 92, status: "Graduated" },
+    { id: 9, name: "Student I", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 90, status: "Graduated" },
+    { id: 10, name: "Student J", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 94, status: "Graduated" },
+    { id: 11, name: "Student K", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 88, status: "Graduated" },
+    { id: 12, name: "Student L", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 96, status: "Graduated" },
+    { id: 13, name: "Student M", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 99, status: "Graduated" },
+    { id: 14, name: "Student N", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 93, status: "Graduated" },
+    { id: 15, name: "Student O", age: "—", school: "Partner School", attendance: [1, 1, 1, 1], resumeReady: true, budgetReady: true, pitchReady: true, mockScore: 95, status: "Graduated" }
   ],
 
   // Official Rubric for Saturday Presentations (8 Dimensions from Karen's Document)

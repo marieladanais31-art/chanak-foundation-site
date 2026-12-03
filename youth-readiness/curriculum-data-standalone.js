@@ -23,7 +23,7 @@ window.PROGRAM_INFO = {
   },
   grantPartner: "Walmart Spark Good Local Grants · Supercenter #5214 (St. Cloud, FL)",
   organization: "Chanak TrainUp Education, Inc. (501(c)(3) Public Charity)",
-  schoolDBA: "Chanak International Academy (FL DOE #134620)"
+  schoolDBA: "Accredited school partner (FL DOE #134620)"
 };
 
 window.CURRICULUM_WEEKS = [
