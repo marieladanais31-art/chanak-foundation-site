@@ -1,7 +1,7 @@
 'use strict';
 // POST /api/paypal-create-order -> { id }   (one-time gifts; monthly gifts use Stripe)
-const L = require('./_lib/donations');
-const P = require('./_lib/paypal');
+const L = require('../../api/_lib/donations');
+const P = require('./paypal-lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return L.json(res, 405, { error: 'Method Not Allowed' });

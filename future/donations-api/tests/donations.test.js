@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
-const L = require('../api/_lib/donations');
+const L = require('../../../api/_lib/donations');
 
 const SECRET = 'whsec_test_secret';
 const sign = (body, t, secret = SECRET) => `t=${t},v1=${crypto.createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`;
@@ -56,7 +56,7 @@ test('receipt contains required legal text, EIN and no card data (all languages)
 
 test('webhook is idempotent: receipt sent once, duplicate ignored', async () => {
   process.env.SUPABASE_URL = 'https://db.test'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'k'; process.env.RESEND_API_KEY = 'r';
-  const wh = require('../api/stripe-webhook');
+  const wh = require('../stripe-webhook');
   let inserts = 0, emails = 0, seen = new Set();
   global.fetch = async (url, opts) => {
     if (String(url).includes('db.test')) {

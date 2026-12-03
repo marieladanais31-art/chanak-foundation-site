@@ -1,8 +1,8 @@
 'use strict';
 // POST /api/paypal-webhook  (PAYMENT.CAPTURE.COMPLETED) - safety net if the browser closes after approval.
 // Signature is verified with PayPal's verify-webhook-signature API. Idempotent via the same unique key as the capture endpoint.
-const L = require('./_lib/donations');
-const P = require('./_lib/paypal');
+const L = require('../../api/_lib/donations');
+const P = require('./paypal-lib');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return L.json(res, 405, { error: 'Method Not Allowed' });

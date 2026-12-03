@@ -1,5 +1,5 @@
 'use strict';
-const L = require('./donations');
+const L = require('../../api/_lib/donations');
 const base = () => (process.env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com');
 
 async function token() {

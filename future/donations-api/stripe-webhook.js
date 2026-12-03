@@ -3,7 +3,7 @@
 // - verifies the signature on the RAW body
 // - idempotent: unique (provider, source_id) in the donations table; receipt sent only for NEW rows
 // - stores no card data
-const L = require('./_lib/donations');
+const L = require('../../api/_lib/donations');
 
 async function handle(event) {
   const obj = event.data && event.data.object;

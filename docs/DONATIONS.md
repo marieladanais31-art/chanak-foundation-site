@@ -1,25 +1,17 @@
-# Donations: setup and testing (branch `redesign-foundation`)
+# Donations (branch `redesign-foundation`)
 
-## Flow
-`/donate` (EN), `/es/donate`, `/ko/donate`, `/fr/donate` -> fund -> amount -> frequency -> payment.
-Funds: `florida-pilot`, `tarragona`, `general`. Deep links: `/donate?fund=tarragona` (from /projects/tarragona/),
-`/donate?fund=florida-pilot` (from /microschools-pilot/). Optional `&amount=250`.
+The site uses the links that already exist (no API keys needed):
+* Stripe Payment Link `https://buy.stripe.com/aFa3cwc3v59383ucoq67S06?client_reference_id=<fund>` (fund = `florida-pilot` | `tarragona` | `general`).
+* PayPal Giving Fund `https://www.paypal.com/us/fundraiser/charity/5860862` (cannot record the chosen fund; the page says so).
 
-* Stripe Checkout (card, Apple Pay, Google Pay via dynamic payment methods) -> `/api/create-checkout-session`.
-  Until `STRIPE_SECRET_KEY` is set, the page falls back to the existing Stripe Payment Link (`client_reference_id=<fund>`), so nothing is ever broken.
-* PayPal buttons (one-time gifts) appear only if `PAYPAL_CLIENT_ID/SECRET` are set. PayPal Giving Fund link stays as a secondary option.
-* Thank-you pages: `/thank-you`, `/es/gracias`, `/ko/thank-you`, `/fr/merci` (Google Ads conversion stays inline in each page).
-* Webhooks: `/api/stripe-webhook` (checkout.session.completed, invoice.paid), `/api/paypal-webhook` (PAYMENT.CAPTURE.COMPLETED).
-  Signatures verified; idempotent via UNIQUE(provider, source_id) in `public.donations` (run `supabase/donations.sql`).
-* Receipts: Resend, in the donor's language, with "No goods or services were provided in exchange for this contribution."
-* Newsletter: `/api/subscribe` -> Brevo double opt-in, list per fund + language.
+`/donate`, `/es/donate`, `/ko/donate`, `/fr/donate`: choose fund -> suggested amount -> give. Deep links: `?fund=tarragona`, `?fund=florida-pilot`, `&amount=250`.
+Thank-you pages: `/thank-you`, `/es/gracias`, `/ko/thank-you`, `/fr/merci` (Google Ads conversion inline).
 
-## Keys you must create (never paste them in chat or commit them)
-1. Stripe: secret key, webhook endpoint + signing secret, Customer portal (enable cancel) + login link, Apple Pay domain `chanakfoundation.org`.
-2. PayPal: REST app (sandbox + live), webhook id. 3. Supabase: run `supabase/donations.sql`. 4. Resend: verified sender domain.
-5. Brevo: API key, 12 lists (3 funds x 4 languages), 4 double opt-in templates (one per language).
+Manual step in Stripe (needed for the conversion to count): Payment Link > After payment > redirect to `https://chanakfoundation.org/thank-you`.
 
-## Tests
-* `node --test tests/donations.test.js` (signature, validation, fees, checkout params, receipt text, webhook idempotency).
-* Stripe test mode: `stripe listen --forward-to localhost:3000/api/stripe-webhook`, pay with 4242 4242 4242 4242 (one-time and monthly), then `stripe trigger invoice.paid`.
-* PayPal sandbox: use a sandbox buyer account. Check each thank-you page with `?session_id=cs_test_...`.
+## Newsletter (Brevo)
+`api/subscribe.js` keeps the forms HIDDEN until `BREVO_API_KEY`, `BREVO_LIST_MAP` and `BREVO_DOI_TEMPLATES` are set (see `.env.example`).
+
+## Optional future work (not deployed)
+`future/donations-api/` holds a Stripe Checkout + PayPal + webhook implementation with tests (`node --test future/donations-api/tests/donations.test.js`).
+It is excluded from deploy (`.vercelignore`). It is only worth enabling if you want monthly gifts or a donations ledger; it needs API keys.

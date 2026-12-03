@@ -1,6 +1,6 @@
 'use strict';
 // POST /api/create-checkout-session  -> { url } (Stripe Checkout; card, Apple Pay, Google Pay via dynamic payment methods)
-const L = require('./_lib/donations');
+const L = require('../../api/_lib/donations');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return L.json(res, 405, { error: 'Method Not Allowed' });

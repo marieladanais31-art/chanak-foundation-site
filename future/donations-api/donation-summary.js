@@ -1,6 +1,6 @@
 'use strict';
 // GET /api/donation-summary?session_id=cs_...  -> { fund, amount, currency, recurring }   (no personal data)
-const L = require('./_lib/donations');
+const L = require('../../api/_lib/donations');
 
 module.exports = async (req, res) => {
   try {

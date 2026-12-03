@@ -16,7 +16,7 @@ EN = dict(
   nav=['About', 'Mission', 'Programs', 'Impact', 'Contact', 'Donate'], lang_label='Language', skip='Skip to content',
   trust_h='Trust and transparency',
   trust=['Chanak TrainUp Education, Inc. – IRS 501(c)(3) Public Charity 509(a)(2), EIN 36-5154011, UEI T1X3XNBUKSE5, Florida Non-Profit #N25000012528',
-         'Chanak International Academy – MSA-CESS Accredited K–12, FLDOE #134620',
+         'Accredited K–12 school partner – MSA-CESS Accredited, FLDOE #134620',
          '2026 Candid Gold Seal of Transparency',
          'Board of Directors of three members, two of them independent (no salary and no employment with the school)'],
   deduct='Contributions are tax-deductible to the extent permitted by law.', reg='Florida registration CH84302.',
@@ -30,7 +30,7 @@ ES = dict(EN,
   nav=['Nosotros', 'Misión', 'Programas', 'Impacto', 'Contacto', 'Donar'], lang_label='Idioma', skip='Saltar al contenido',
   trust_h='Confianza y transparencia',
   trust=['Chanak TrainUp Education, Inc. – organización pública sin fines de lucro 501(c)(3) del IRS, 509(a)(2), EIN 36-5154011, UEI T1X3XNBUKSE5, Florida Non-Profit #N25000012528',
-         'Chanak International Academy – K–12 acreditada por MSA-CESS, FLDOE #134620',
+         'Centro educativo K–12 asociado – acreditado por MSA-CESS, FLDOE #134620',
          'Sello Oro de transparencia de Candid 2026',
          'Junta Directiva de tres miembros, dos de ellos independientes (sin sueldo ni empleo en la escuela)'],
   deduct='Las contribuciones son deducibles de impuestos en la medida permitida por la ley.', reg='Registro de Florida CH84302.',
@@ -137,13 +137,11 @@ def thanks_page(lang):
 <main id="main">
   <section class="section"><div class="container center-copy">
     <h1>{e(t['thx_h'])}</h1>
-    <p id="gift-detail" class="hero-lead" aria-live="polite"></p>
     <p>{e(t['thx_p'])}</p>
     <p><a class="btn btn-primary" href="/">{e(t['thx_back'])}</a> <a class="btn btn-secondary" href="{URL[lang]}">{e(t['thx_more'])}</a></p>
   </div></section>
 </main>
-''' + footer(lang, t) + '''<script src="/assets/thanks.js?v=1" defer></script>
-</body>
+''' + footer(lang, t) + '''</body>
 </html>
 ''')
 

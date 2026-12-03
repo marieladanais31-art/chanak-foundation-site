@@ -3,6 +3,7 @@
 const L = require('./_lib/donations');
 
 module.exports = async (req, res) => {
+  if (req.method === 'GET') return L.json(res, 200, { enabled: Boolean(process.env.BREVO_API_KEY && process.env.BREVO_LIST_MAP && process.env.BREVO_DOI_TEMPLATES) });
   if (req.method !== 'POST') return L.json(res, 405, { error: 'Method Not Allowed' });
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
