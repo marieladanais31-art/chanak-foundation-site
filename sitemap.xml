@@ -106,77 +106,77 @@
   <url><loc>https://chanakfoundation.org/es/microschools/fondo</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://chanakfoundation.org/es/fundadores</loc><lastmod>2026-11-17</lastmod></url>
   <url>
-    <loc>https://chanakfoundation.org/es/</loc>
+    <loc>https://chanakfoundation.org/es</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/ko/</loc>
+    <loc>https://chanakfoundation.org/ko</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/fr/</loc>
+    <loc>https://chanakfoundation.org/fr</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/microschools-pilot/</loc>
+    <loc>https://chanakfoundation.org/microschools-pilot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/es/microschools-pilot/</loc>
+    <loc>https://chanakfoundation.org/es/microschools-pilot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/ko/microschools-pilot/</loc>
+    <loc>https://chanakfoundation.org/ko/microschools-pilot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/fr/microschools-pilot/</loc>
+    <loc>https://chanakfoundation.org/fr/microschools-pilot</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/how-to-open/</loc>
+    <loc>https://chanakfoundation.org/how-to-open</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/es/how-to-open/</loc>
+    <loc>https://chanakfoundation.org/es/how-to-open</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/ko/how-to-open/</loc>
+    <loc>https://chanakfoundation.org/ko/how-to-open</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/fr/how-to-open/</loc>
+    <loc>https://chanakfoundation.org/fr/how-to-open</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/projects/tarragona/</loc>
+    <loc>https://chanakfoundation.org/projects/tarragona</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/es/projects/tarragona/</loc>
+    <loc>https://chanakfoundation.org/es/projects/tarragona</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/ko/projects/tarragona/</loc>
+    <loc>https://chanakfoundation.org/ko/projects/tarragona</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://chanakfoundation.org/fr/projects/tarragona/</loc>
+    <loc>https://chanakfoundation.org/fr/projects/tarragona</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -194,5 +194,45 @@
     <loc>https://chanakfoundation.org/fr/donate</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/ko/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/fr/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/ko/transparency</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/fr/transparency</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/ko/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/fr/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/ko/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chanakfoundation.org/fr/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

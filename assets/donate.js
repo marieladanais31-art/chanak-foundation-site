@@ -1,6 +1,6 @@
 /* Chanak Foundation donation page. Uses the existing Stripe Payment Link and PayPal Giving Fund link (no API keys needed).
    Funds: florida-pilot | tarragona | general. The fund travels to Stripe as client_reference_id.
-   TODO-TRANSLATION: ko/fr strings not supplied by the owner stay in English on purpose. */
+   KO/FR strings are translated (TODO-NATIVE-REVIEW). */
 (function () {
   'use strict';
   var root = document.getElementById('donate-flow');
@@ -38,10 +38,39 @@
       legal: 'Las donaciones se hacen a Chanak TrainUp Education, Inc., organización pública sin fines de lucro 501(c)(3) (EIN 36-5154011). No se proporcionan bienes ni servicios a cambio de su donación. Las donaciones designadas se destinan al proyecto elegido; si ya está financiado o no puede realizarse, los fondos se destinan al fin benéfico similar más cercano.',
       num: 'es-ES'
     };
-    // KO / FR: only strings supplied by the owner are translated; the rest stays English (TODO-TRANSLATION).
-    var KO = Object.assign({}, EN, { other: '직접 입력', stripe: '후원하기', num: 'ko-KR' });
-    var FR = Object.assign({}, EN, { ta: 'Projet Lumière à Tarragone, Espagne', other: 'Autre montant', stripe: 'Donner', num: 'fr-FR',
-      legal: 'Les dons sont faits à Chanak TrainUp Education, Inc. (501(c)(3), EIN 36-5154011). No goods or services are provided in exchange for your gift.' });
+    // KO / FR translated; TODO-NATIVE-REVIEW (internal): a native reader must review before relying on these strings.
+    var KO = {
+      s1: '1. 후원처 선택', s2: '2. 권장 금액 선택', s3: '3. 후원하기',
+      fl: '플로리다 커뮤니티 파일럿', flNote: '목표: $10,000 · 첫 3개월',
+      ta: '타라고나의 빛', taNote: '목표: $50,000 · 첫해',
+      ge: '가장 필요한 곳', geNote: 'Chanak TrainUp Education, Inc. 일반 기금',
+      other: '직접 입력', otherNote: '안전한 결제 페이지에서 원하는 금액을 입력하실 수 있습니다.',
+      stripe: 'Stripe로 안전하게 후원하기', pgf: 'PayPal Giving Fund로 후원하기',
+      stripeNote: 'Stripe는 카드, Apple Pay, Google Pay를 지원합니다. 영수증은 Chanak TrainUp Education, Inc.가 발행합니다.',
+      pgfNote: 'PayPal Giving Fund는 자체 영수증을 발행하며, 여기서 선택한 후원처는 기록하지 않습니다.',
+      summary: function (a, f) { return '권장 후원 금액: <strong>' + a + '</strong> — <strong>' + f + '</strong>. 안전한 결제 페이지에서 이 금액을 입력해 주세요.'; },
+      summaryOther: function (f) { return '<strong>' + f + '</strong> 후원. 안전한 결제 페이지에서 원하는 금액을 입력해 주세요.'; },
+      cancelled: '결제가 취소되었습니다. 청구된 금액은 없습니다.',
+      subscribed: '감사합니다! 이메일을 확인하여 구독을 완료해 주세요.',
+      legal: '후원금은 501(c)(3) 공익 비영리 법인 Chanak TrainUp Education, Inc.(EIN 36-5154011)에 전달됩니다. 후원에 대한 대가로 제공되는 재화나 서비스는 없습니다. 지정 후원금은 선택한 프로젝트에 사용되며, 목표가 모두 달성되었거나 진행할 수 없는 경우 가장 유사한 공익 목적에 사용됩니다.',
+      num: 'ko-KR'
+    };
+    var FR = {
+      s1: '1. Choisissez un fonds', s2: '2. Choisissez un montant suggéré', s3: '3. Donner',
+      fl: 'Florida Community Pilot', flNote: 'Objectif : 10 000 $ · trois premiers mois',
+      ta: 'Projet Lumière à Tarragone, Espagne', taNote: 'Objectif : 50 000 $ · première année',
+      ge: 'Là où le besoin est le plus grand', geNote: 'Fonds général de Chanak TrainUp Education, Inc.',
+      other: 'Autre montant', otherNote: 'Vous pouvez saisir le montant de votre choix sur la page de paiement sécurisée.',
+      stripe: 'Donner en toute sécurité avec Stripe', pgf: 'Donner via PayPal Giving Fund',
+      stripeNote: 'Stripe accepte les cartes, Apple Pay et Google Pay. Chanak TrainUp Education, Inc. émet votre reçu.',
+      pgfNote: "PayPal Giving Fund émet son propre reçu et n'enregistre pas le fonds choisi ici.",
+      summary: function (a, f) { return 'Don suggéré : <strong>' + a + '</strong> pour <strong>' + f + '</strong>. Veuillez saisir ce montant sur la page de paiement sécurisée.'; },
+      summaryOther: function (f) { return 'Votre don pour <strong>' + f + '</strong>. Veuillez saisir le montant de votre choix sur la page de paiement sécurisée.'; },
+      cancelled: "Votre paiement a été annulé. Aucun montant n'a été débité.",
+      subscribed: 'Merci ! Veuillez vérifier votre courriel pour confirmer votre abonnement.',
+      legal: "Les dons sont faits à Chanak TrainUp Education, Inc., organisation publique 501(c)(3) (EIN 36-5154011). Aucun bien ni service n'est fourni en échange de votre don. Les dons désignés sont utilisés pour le projet choisi ; s'il est entièrement financé ou ne peut pas se réaliser, les fonds sont affectés à la finalité caritative la plus proche.",
+      num: 'fr-FR'
+    };
     var T = { en: EN, es: ES, ko: KO, fr: FR }[LANG] || EN;
     var FUNDS = {
       'florida-pilot': { amounts: [50, 150, 500, 1500, 2500, 5000], name: T.fl, note: T.flNote },
@@ -49,7 +78,11 @@
       general: { amounts: [50, 150, 500, 1000], name: T.ge, note: T.geNote }
     };
     var PGF = 'https://www.paypal.com/us/fundraiser/charity/5860862';
-    var STRIPE = 'https://buy.stripe.com/aFa3cwc3v59383ucoq67S06';
+    var STRIPE = { // Payment Links (redirect to /thank-you is configured in Stripe)
+      'florida-pilot': 'https://buy.stripe.com/8x2eVe7NffNHgA060267S0m',
+      tarragona: 'https://buy.stripe.com/8x28wQ3wZ30VcjK3RU67S0f',
+      general: 'https://buy.stripe.com/aFa3cwc3v59383ucoq67S06'
+    };
     var q = new URLSearchParams(location.search);
     var state = { fund: FUNDS[q.get('fund')] ? q.get('fund') : 'florida-pilot', amount: Number(q.get('amount')) >= 5 ? Number(q.get('amount')) : null, other: false };
     function defaultAmount() { var a = FUNDS[state.fund].amounts; return a[Math.min(2, a.length - 1)]; }
@@ -68,7 +101,7 @@
       h += '<button type="button" data-other="1" aria-pressed="' + state.other + '">' + T.other + '</button></div>';
       if (state.other) h += '<p class="df-small">' + T.otherNote + '</p>';
       h += '</fieldset><fieldset class="df-step"><legend>' + T.s3 + '</legend><div class="df-summary" aria-live="polite">' + (state.other ? T.summaryOther(f.name) : T.summary(fmt(state.amount), f.name)) + '</div>';
-      h += '<div class="df-pay"><a class="btn btn-gold df-stripe" id="df-stripe" href="' + STRIPE + '?client_reference_id=' + encodeURIComponent(state.fund) + '" target="_blank" rel="noopener noreferrer">' + T.stripe + '</a>';
+      h += '<div class="df-pay"><a class="btn btn-gold df-stripe" id="df-stripe" href="' + STRIPE[state.fund] + '?client_reference_id=' + encodeURIComponent(state.fund) + '" target="_blank" rel="noopener noreferrer">' + T.stripe + '</a>';
       h += '<a class="btn btn-secondary df-stripe" id="df-pgf" href="' + PGF + '" target="_blank" rel="noopener">' + T.pgf + '</a></div>';
       h += '<p class="df-small">' + T.stripeNote + '</p><p class="df-small">' + T.pgfNote + '</p></fieldset><p class="df-legal">' + T.legal + '</p>';
       root.innerHTML = h; bind();
