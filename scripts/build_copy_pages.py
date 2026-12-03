@@ -80,7 +80,7 @@ def build(page, lang, title, desc, blocks, todo=''):
         ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "NGO", "name": "Chanak TrainUp Education, Inc.", "url": SITE + "/", "logo": SITE + "/assets/chanak_foundation_logo_transparent.png", "taxID": "36-5154011", "address": {"@type": "PostalAddress", "streetAddress": "7901 4th St N, Ste 300", "addressLocality": "St. Petersburg", "addressRegion": "FL", "postalCode": "33702", "addressCountry": "US"}}, ensure_ascii=False) + '</script>\n'
     doc = B.head(lang, t, title, desc, urlmap).replace('</head>', ld + '</head>')
     doc += B.header(lang, t, urlmap) + (todo + '\n' if todo else '') + '<main id="main">\n' + render(lang, blocks) + '\n</main>\n' + B.footer(lang, t)
-    doc += '<script src="/assets/donate.js?v=1" defer></script>\n</body>\n</html>\n'
+    doc += '<script src="/assets/donate.js?v=2" defer></script>\n</body>\n</html>\n'
     p = out_path(urlmap[lang]); os.makedirs(os.path.dirname(p) or '.', exist_ok=True)
     open(p, 'w', encoding='utf-8').write(doc); print('wrote', p)
 

@@ -171,7 +171,7 @@ def donate_page(lang):
   <section class="section" id="stay-in-touch"><div class="container center-copy"><h2>{e(t['sub_h'])}</h2>
       {form}</div></section>
 </main>
-''' + footer(lang, t) + '''<script src="/assets/donate.js?v=1" defer></script>
+''' + footer(lang, t) + '''<script src="/assets/donate.js?v=2" defer></script>
 </body>
 </html>
 ''')
