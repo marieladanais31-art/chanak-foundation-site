@@ -102,7 +102,7 @@
 
   function ensureLanguageSwitcher(locale) {
     const navList = document.querySelector('.nav-links');
-    if (!navList || navList.querySelector('.nav-language-item')) return;
+    if (!navList || document.querySelector('[data-foundation-language]') || navList.querySelector('.nav-language-item')) return;
     const item = document.createElement('li');
     item.className = 'nav-language-item';
     item.innerHTML = '<label for="global-language-select" class="nav-language-label" data-i18n-global="languageLabel">Language</label><select id="global-language-select" class="nav-language-select" aria-label="Language selector"><option value="en">English</option><option value="es">Español</option></select>';
@@ -117,6 +117,10 @@
     updateNav(locale); updateFooter(locale);
     const select = document.getElementById('global-language-select');
     if (select && select.value !== locale) select.value = locale;
+    document.querySelectorAll('[data-foundation-language] a[hreflang]').forEach((link) => {
+      if (link.hreflang === locale) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
   }
 
   function replaceImage(selector, src, alt, caption) {
@@ -147,6 +151,10 @@
   }
 
   const initialLocale = getLocale();
+  const selectedLanguage = new URLSearchParams(window.location.search).get('lang');
+  if (document.querySelector('[data-foundation-language]') && SUPPORTED.includes(selectedLanguage)) {
+    localStorage.setItem(STORAGE_KEY, selectedLanguage);
+  }
   ensureMobileMenu();
   ensureLanguageSwitcher(initialLocale);
   applyGlobalLocale(initialLocale);

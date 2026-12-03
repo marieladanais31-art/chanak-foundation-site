@@ -30,7 +30,28 @@ module.exports = async (req, res) => {
         attributes: { FIRSTNAME: name, ORGANIZATION: String(b.organization || '').slice(0, 160), LANGUAGE: locale, INTEREST: interest },
       }),
     });
-    if (!r.ok && r.status !== 204) throw L.httpError(502, 'Subscription failed');
+    if (!r.ok) {
+      const details = await r.json().catch(() => null);
+      const knownCodes = [
+        'duplicate_parameter', 'invalid_parameter', 'missing_parameter',
+        'document_not_found', 'permission_denied', 'unauthorized',
+        'not_enough_credits', 'account_under_validation', 'out_of_range',
+        'method_not_allowed', 'too_many_requests', 'internal_server_error',
+      ];
+      const upstreamCode = knownCodes.includes(details?.code) ? details.code : 'unknown';
+      const message = typeof details?.message === 'string' ? details.message : '';
+      const reason = [
+        ['scope', /scope|insufficient permission/i],
+        ['sender', /sender|dkim|dmarc/i],
+        ['smtp', /smtp|transactional email account/i],
+        ['template', /template|double.?opt.?in link/i],
+        ['list', /list.?id|list (does not exist|not found)/i],
+        ['attribute', /attribute/i],
+        ['redirection', /redirect/i],
+      ].find(([, pattern]) => pattern.test(message))?.[0] || 'unknown';
+      console.error('Brevo DOI request rejected', { status: r.status, code: upstreamCode, reason });
+      throw L.httpError(502, 'Subscription failed');
+    }
     return L.json(res, 200, { ok: true });
   } catch (e) {
     return L.json(res, e.status || 500, { error: e.status ? e.message : 'Unable to subscribe' });
