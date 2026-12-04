@@ -2,6 +2,8 @@
 
 El archivo [microschool-projects.csv](microschool-projects.csv) contiene cuatro campañas nuevas en pausa. Todos los destinos y enlaces de sitio usan el dominio de la Fundación. Cada campaña tiene un presupuesto diario de US$100 en el archivo de importación.
 
+Para importar desde el Gestor de cuentas, usa [microschool-projects-account-manager.csv](microschool-projects-account-manager.csv). Incluye la columna `Account` con el ID 502-900-6939 en todas las filas. El archivo original se importa desde la ventana de la cuenta abierta en Editor.
+
 | Campaña | Público y zona | Acción que interesa |
 | --- | --- | --- |
 | Florida · Familias con ESA | Familias de Florida que ya utilizan becas educativas, en inglés y español | Consulta recibida sobre participación en el piloto |
