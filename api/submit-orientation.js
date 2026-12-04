@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
       return res.status(400).json({ success: false, error: 'State selection is required' });
     }
 
-    if (!consent_given) {
+    if (consent_given !== true) {
       return res.status(400).json({ success: false, error: 'Consent is required to proceed' });
     }
 
@@ -95,10 +95,8 @@ module.exports = async (req, res) => {
         });
 
         if (!response.ok) {
-          const errText = await response.text();
-          console.error('[Supabase Error]', response.status, errText);
+          console.error('[Supabase Error]', response.status);
         } else {
-          console.log('[Supabase] Successfully saved inquiry for', payload.guardian_email);
           savedInSupabase = true;
         }
       } catch (dbErr) {
@@ -123,19 +121,16 @@ module.exports = async (req, res) => {
             to: ['info@chanakfoundation.org'],
             reply_to: payload.guardian_email,
             subject: `Nueva Solicitud de Orientación: ${payload.guardian_name} (${payload.state_code.toUpperCase()})`,
-            html: `
-              <h2>Nueva Solicitud de Orientación Educativa</h2>
-              <p><strong>Tutor / Padre:</strong> ${payload.guardian_name}</p>
-              <p><strong>Correo electrónico:</strong> <a href="mailto:${payload.guardian_email}">${payload.guardian_email}</a></p>
-              <p><strong>Estado de Residencia:</strong> ${payload.state_code}</p>
-              <p><strong>Nivel Escolar:</strong> ${payload.grade_range || 'No especificado'}</p>
-              <p><strong>Idioma Preferido:</strong> ${payload.preferred_language}</p>
-              <p><strong>Notas / Preguntas:</strong> ${payload.message || 'Ninguna'}</p>
-              <p><strong>Consentimiento Orientación:</strong> Aceptado</p>
-              <p><strong>Autorización Contacto Academy:</strong> ${payload.academy_contact_consent ? '<span style="color:#15803d;font-weight:bold;">SÍ (Autorizado para compartir con Academy)</span>' : '<span style="color:#b91c1c;font-weight:bold;">NO (No autorizado - Solo Chanak Foundation)</span>'}</p>
-              <p><strong>URL de Origen:</strong> ${payload.source_url || 'N/A'}</p>
-              <p><strong>Fecha / Hora:</strong> ${payload.created_at}</p>
-            `
+            text: [
+              `Nombre: ${payload.guardian_name}`,
+              `Correo: ${payload.guardian_email}`,
+              `Estado: ${payload.state_code}`,
+              `Nivel escolar: ${payload.grade_range || 'No especificado'}`,
+              `Idioma: ${payload.preferred_language}`,
+              `Mensaje: ${payload.message || 'Ninguno'}`,
+              `Página de origen: ${payload.source_url || 'No indicada'}`,
+              `Fecha y hora: ${payload.created_at}`
+            ].join('\n')
           })
         });
 
@@ -143,8 +138,7 @@ module.exports = async (req, res) => {
           console.log('[Resend] Email notification successfully delivered to info@chanakfoundation.org');
           emailDispatched = true;
         } else {
-          const emailErr = await emailResponse.text();
-          console.error('[Resend Error]', emailResponse.status, emailErr);
+          console.error('[Resend Error]', emailResponse.status);
         }
       } catch (emailErr) {
         console.error('[Resend Network Error]', emailErr);
@@ -153,19 +147,9 @@ module.exports = async (req, res) => {
       console.warn('[Resend Warning] RESEND_API_KEY not configured.');
     }
 
-    // Log structured inquiry to serverless execution logs
-    console.log('[ORIENTATION_INQUIRY_RECEIVED]', JSON.stringify({
-      guardian_name: payload.guardian_name,
-      guardian_email: payload.guardian_email,
-      state_code: payload.state_code,
-      grade_range: payload.grade_range,
-      preferred_language: payload.preferred_language,
-      academy_contact_consent: payload.academy_contact_consent,
-      locale: payload.locale,
-      timestamp: payload.created_at,
-      saved_in_supabase: savedInSupabase,
-      email_dispatched: emailDispatched
-    }));
+    if (!savedInSupabase && !emailDispatched) {
+      return res.status(503).json({ success: false, error: 'Unable to save or deliver this request' });
+    }
 
     return res.status(200).json({
       success: true,

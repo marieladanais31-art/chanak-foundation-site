@@ -6,6 +6,7 @@ const copy = require('./foundation-copy');
 const projectCopy = require('./foundation-projects');
 const storyCopy = require('./foundation-story');
 const programCopy = require('./foundation-programs');
+const pilotCopy = require('./foundation-pilot');
 const output = path.join(__dirname, '..', 'public');
 const domain = 'https://chanakfoundation.org';
 const locales = ['en','es','ko','fr'];
@@ -41,11 +42,12 @@ const totals = Object.fromEntries(Object.entries(rows).map(([key,amounts])=>[key
 
 function render(lang, key) {
   const t=copy[lang], pc=projectCopy[lang], story=storyCopy[lang], programs=programCopy[lang], r=routes[lang];
+  const pilot=pilotCopy[lang];
   const program=key==='panama'||key==='youth'?programs[key]:null;
   const title=program?.title??(key==='home'?story.headline:key==='about'?story.title:t.titles[key]);
   const legalBlock = `<strong>${legal}</strong>${p(ids)}${p(address)}${p(t.board)}`;
   const noticeBlock = `<p class="notice" lang="en">${notice}</p>${p(t.deduction)}`;
-  const apply = link(kind(key)?`${r.contact}#${key}`:r.contact,t.apply,'button secondary');
+  const apply = link(key==='florida'?'#familias-esa':kind(key)?`${r.contact}#${key}`:r.contact,t.apply,'button secondary');
   const scholarshipLink = link(kind(key)?payment[key]:r.donate,pc.scholarships,'button');
   const steps = (heading, values) => group(heading, `<ol class="steps">${values.map(([label,detail])=>`<li><h3>${escape(label)}</h3>${p(detail)}</li>`).join('')}</ol>`, 'project-section');
   const indicators = group(pc.tracking, `<ul class="indicator-list">${pc.indicators.map(i=>`<li>${escape(i)}</li>`).join('')}</ul>`, 'panel');
@@ -70,14 +72,16 @@ function render(lang, key) {
   const youthSection = `<section class="project-section youth-section" id="youth"><h2>${escape(programs.trackTitle)}</h2>${programCard('youth')}</section>`;
   const emailProgram = (id) => link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(programs[id].title)}`,programs.contact,'button secondary');
   const programContact = (id) => `<article class="panel" id="${id}"><h2>${link(r[id],programs[id].title)}</h2>${p(programs[id].invitation)}${emailProgram(id)}</article>`;
+  const interestForm = (audience, id, heading, intro) => `<section class="panel newsletter" id="${id}"><h2>${escape(heading)}</h2>${p(intro)}<form action="/api/submit-orientation" method="post" data-interest="${audience}" data-received="${escape(pilot.received)}" data-failure="${escape(pilot.failure)}"><label>${escape(t.name)}<input name="guardian_name" autocomplete="name" required minlength="2" maxlength="100"></label><label>${escape(t.email)}<input name="guardian_email" autocomplete="email" type="email" required maxlength="120"></label><label class="trap" aria-hidden="true">Website<input name="website_hp" tabindex="-1" autocomplete="off"></label><input type="hidden" name="locale" value="${lang}"><label class="check"><input type="checkbox" name="consent_given" required><span>${escape(pilot.consent)} ${link(r.privacy,t.titles.privacy)}</span></label><button class="button" type="submit">${escape(pilot.submit)}</button><p class="feedback" role="status" aria-live="polite"></p></form>${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(heading+' · Florida Community Pilot')}`,pilot.email)}</section>`;
+  const pilotInterest = `<div class="projects">${interestForm('families','familias-esa',pilot.families,pilot.familyIntro)}${interestForm('hosts','iglesias',pilot.hosts,pilot.hostIntro)}</div>`;
   let body='';
   if (kind(key)) {
     const labels=key==='florida'?t.flBudget:t.taBudget;
     const table=`<div class="table-scroll"><table><caption>${escape(t.budget)}</caption><thead><tr><th scope="col">${escape(t.item)}</th><th scope="col">USD</th></tr></thead><tbody>${rows[key].map((n,i)=>`<tr><th scope="row">${escape(labels[i])}</th><td>${usd(n)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">${escape(t.total)}</th><td>${usd(totals[key])}</td></tr></tfoot></table></div>`;
-    body=steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+newsletter;
+    body=`<div id="actividades">${steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)}</div>`+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+(key==='florida'?pilotInterest:'')+newsletter;
     if (key==='tarragona') body=storySection(story.tarragonaTitle,story.tarragona,'church')+body;
   } else if (program) {
-    body=group(program.heading,p(program.detail))+steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)+group(pc.tracking,p(program.outcomes))
+    body=group(program.heading,p(program.detail))+`<div id="actividades">${steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)}</div>`+group(pc.tracking,p(program.outcomes))
       +group(pc.audiences,p(program.invitation)+emailProgram(key))+newsletter;
   } else {
     const bodies={
@@ -99,7 +103,8 @@ function render(lang, key) {
   const privateRoute=key==='confirmed'||key==='thanks';
   const description=program?.summary??(key==='home'?story.intro:key==='about'?story.summary:kind(key)?t[key]:t.texts[key]);
   const heroPhoto={home:'team',about:'team',programs:'programs',panama:'panama'}[key];
-  const heroActions=kind(key)?projectFacts(key)+actions(scholarshipLink,apply)
+  const heroActions=key==='florida'?projectFacts(key)+actions(link('#familias-esa',pilot.families,'button'),link('#iglesias',pilot.hosts,'button secondary'),link('#actividades',pilot.activities))
+    :kind(key)?projectFacts(key)+actions(scholarshipLink,apply)
     :key==='home'?actions(scholarshipLink,apply)
     :key==='programs'?actions(link('#projects',pc.projectsTitle,'button'),link('#youth',programs.trackTitle,'button secondary'))
     :program?actions(emailProgram(key)):'';
@@ -119,7 +124,7 @@ function render(lang, key) {
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
   <link rel="stylesheet" href="/assets/foundation.css?v=5">
-  <script src="/assets/foundation.js?v=2" defer></script>
+  <script src="/assets/foundation.js?v=3" defer></script>
 </head>
 <body data-page="${key}">
 <a class="skip" href="#content">${escape(t.skip)}</a>

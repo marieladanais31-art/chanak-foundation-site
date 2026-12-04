@@ -100,3 +100,48 @@ if (form) {
     finally { button.disabled = false; }
   });
 }
+
+document.querySelectorAll('form[data-interest]').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    const status = form.querySelector('[role="status"]');
+    const fields = Object.fromEntries(new FormData(form));
+    const audience = form.dataset.interest;
+    const source = new URL(location.pathname, location.origin);
+    source.searchParams.set('interest', audience);
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const result = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...fields,
+          state_code: 'florida',
+          preferred_language: fields.locale,
+          consent_given: form.elements.consent_given.checked,
+          source_url: source.href,
+        }),
+      });
+      const inquiry = await result.json();
+      if (!result.ok || !inquiry.success) throw new Error('Inquiry delivery failed');
+      form.reset();
+      status.textContent = form.dataset.received;
+      if (choice === 'granted' && window.gtag) {
+        if (audience === 'families') {
+          window.gtag('event', 'conversion', {
+            send_to: `${adsId}/P_ijCL2Z3bAcELHBwbtD`,
+            transaction_id: inquiry.inquiry_id,
+          });
+        } else {
+          window.gtag('event', 'foundation_host_inquiry', { event_id: inquiry.inquiry_id });
+        }
+      }
+    } catch {
+      status.textContent = form.dataset.failure;
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
