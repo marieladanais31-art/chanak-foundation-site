@@ -1,6 +1,7 @@
 'use strict';
 // POST /api/subscribe -> Brevo double opt-in. One list per fund+language (BREVO_LIST_MAP), one DOI template per language.
 const L = require('./_lib/donations');
+const { issue } = require('./_lib/subscription-token');
 
 module.exports = async (req, res) => {
   if (req.method === 'GET') return L.json(res, 200, { enabled: Boolean(process.env.BREVO_API_KEY && process.env.BREVO_LIST_MAP && process.env.BREVO_DOI_TEMPLATES) });
@@ -11,7 +12,7 @@ module.exports = async (req, res) => {
     const email = String(b.email || '').trim().toLowerCase();
     const name = String(b.name || '').trim().slice(0, 120);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || name.length < 2) throw L.httpError(400, 'Name and valid email are required');
-    if (!b.consent) throw L.httpError(400, 'Consent is required');
+    if (b.consent !== true) throw L.httpError(400, 'Consent is required');
     const locale = L.safeLocale(b.locale);
     const interest = ['donating', 'hosting', 'learning', 'tarragona'].includes(b.interest) ? b.interest : 'learning';
     const fund = L.FUNDS[b.fund] ? b.fund : (interest === 'tarragona' ? 'tarragona' : 'florida-pilot');
@@ -26,7 +27,7 @@ module.exports = async (req, res) => {
       headers: { 'api-key': key, 'Content-Type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         email, includeListIds: [listId], templateId: templates[locale],
-        redirectionUrl: `${L.siteUrl()}${L.PATHS.subscribed[locale]}`,
+        redirectionUrl: `${L.siteUrl()}${L.PATHS.subscribed[locale]}?doi=${issue(key)}`,
         attributes: { FIRSTNAME: name, ORGANIZATION: String(b.organization || '').slice(0, 160), LANGUAGE: locale, INTEREST: interest },
       }),
     });
