@@ -2,7 +2,7 @@
 
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-nav');
-const narrow = matchMedia('(max-width: 920px)');
+const narrow = matchMedia('(max-width: 1000px)');
 function setMenu(open) {
   menuButton.hidden = !narrow.matches;
   menuButton.setAttribute('aria-expanded', String(narrow.matches && open));

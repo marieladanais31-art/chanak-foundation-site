@@ -156,7 +156,7 @@
     },
     {
       "source": "/es/microschools/panama-san-buenaventura/",
-      "destination": "/es/programs",
+      "destination": "/es/projects/panama",
       "statusCode": 301
     },
     {
@@ -216,7 +216,7 @@
     },
     {
       "source": "/fr/microschools/panama-san-buenaventura/",
-      "destination": "/fr/programs",
+      "destination": "/fr/projects/panama",
       "statusCode": 301
     },
     {
@@ -276,7 +276,7 @@
     },
     {
       "source": "/ko/microschools/panama-san-buenaventura/",
-      "destination": "/ko/programs",
+      "destination": "/ko/projects/panama",
       "statusCode": 301
     },
     {
@@ -321,7 +321,7 @@
     },
     {
       "source": "/microschools/panama-san-buenaventura/",
-      "destination": "/programs",
+      "destination": "/projects/panama",
       "statusCode": 301
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "source": "/youth-readiness/",
-      "destination": "/programs",
+      "destination": "/youth-readiness",
       "statusCode": 301
     },
     {
@@ -876,12 +876,12 @@
     },
     {
       "source": "/es/microschools/panama-san-buenaventura",
-      "destination": "/es/programs",
+      "destination": "/es/projects/panama",
       "statusCode": 301
     },
     {
       "source": "/es/microschools/panama-san-buenaventura/index.html",
-      "destination": "/es/programs",
+      "destination": "/es/projects/panama",
       "statusCode": 301
     },
     {
@@ -1121,7 +1121,7 @@
     },
     {
       "source": "/fr/microschools/panama-san-buenaventura",
-      "destination": "/fr/programs",
+      "destination": "/fr/projects/panama",
       "statusCode": 301
     },
     {
@@ -1341,7 +1341,7 @@
     },
     {
       "source": "/ko/microschools/panama-san-buenaventura",
-      "destination": "/ko/programs",
+      "destination": "/ko/projects/panama",
       "statusCode": 301
     },
     {
@@ -1496,12 +1496,12 @@
     },
     {
       "source": "/microschools/panama-san-buenaventura",
-      "destination": "/programs",
+      "destination": "/projects/panama",
       "statusCode": 301
     },
     {
       "source": "/microschools/panama-san-buenaventura/index.html",
-      "destination": "/programs",
+      "destination": "/projects/panama",
       "statusCode": 301
     },
     {
@@ -1645,13 +1645,8 @@
       "statusCode": 301
     },
     {
-      "source": "/youth-readiness",
-      "destination": "/programs",
-      "statusCode": 301
-    },
-    {
       "source": "/youth-readiness/index.html",
-      "destination": "/programs",
+      "destination": "/youth-readiness",
       "statusCode": 301
     },
     {
@@ -1787,6 +1782,76 @@
     {
       "source": "/scholarships/panama(.*)",
       "destination": "/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/panama/",
+      "destination": "/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/panama/index.html",
+      "destination": "/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/projects/panama/",
+      "destination": "/es/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/projects/panama/index.html",
+      "destination": "/es/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/youth-readiness/",
+      "destination": "/es/youth-readiness",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/youth-readiness/index.html",
+      "destination": "/es/youth-readiness",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/projects/panama/",
+      "destination": "/ko/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/projects/panama/index.html",
+      "destination": "/ko/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/youth-readiness/",
+      "destination": "/ko/youth-readiness",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/youth-readiness/index.html",
+      "destination": "/ko/youth-readiness",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/projects/panama/",
+      "destination": "/fr/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/projects/panama/index.html",
+      "destination": "/fr/projects/panama",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/youth-readiness/",
+      "destination": "/fr/youth-readiness",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/youth-readiness/index.html",
+      "destination": "/fr/youth-readiness",
       "statusCode": 301
     }
   ],
