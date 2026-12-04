@@ -4,3 +4,26 @@
 @media (max-width:620px){.wrap{width:calc(100% - 1.5rem)}.projects,.footer{grid-template-columns:1fr}.language{order:2;flex:1 0 100%}.main-nav a{padding:.3rem 0}.hero h1{max-width:none}}
 
 dialog[open]{position:fixed;inset:auto 1rem 1rem auto;margin:0;box-shadow:0 12px 38px #10203029;z-index:5}
+
+.hero-opening{background:#193a34;color:#fff;border-bottom:0}
+.hero-opening .eyebrow,.hero-opening p:not(.eyebrow){color:#e6eeeb}
+.hero-opening .button.secondary{color:var(--ink)}
+.hero-project{background:#e8f0eb}
+.hero-project .project-facts{margin:0 0 1.25rem}
+.project-section>h2{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.16;margin:.3rem 0 1rem}
+.project-section article h3{margin:0 0 .6rem;font-size:clamp(1.25rem,2.5vw,1.8rem);line-height:1.22}
+.project-card{border-top:4px solid var(--green)}
+.project-tarragona{border-top-color:#a86a38}
+.project-card p:last-child{margin-bottom:0}
+.project-facts{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .85rem;margin:.75rem 0;color:var(--green)}
+.project-facts strong{font-size:1.2rem}
+.project-facts span{background:#edf3ef;padding:.12rem .45rem;border-radius:.2rem;font-size:.86rem}
+.steps,.audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.steps{padding:0;list-style:none;counter-reset:phase}
+.steps li,.audience-grid article{min-width:0;background:#fff;border:1px solid var(--line);border-radius:.5rem;padding:1.25rem}
+.steps li::before{counter-increment:phase;content:counter(phase);display:grid;place-items:center;width:2rem;height:2rem;margin-bottom:.65rem;background:var(--green);color:white;border-radius:50%;font-weight:750}
+.steps h3{line-height:1.2;margin:.15rem 0}
+.steps p,.audience-grid p{margin:.45rem 0 0}
+.audience-grid+.actions{margin-top:1rem}
+.indicator-list{margin-bottom:0}
+@media (max-width:740px){.steps,.audience-grid{grid-template-columns:1fr}}
