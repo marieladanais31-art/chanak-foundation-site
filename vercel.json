@@ -52,6 +52,609 @@
       "statusCode": 302
     },
     {
+      "source": "/donate/",
+      "has": [
+        {
+          "type": "query",
+          "key": "subscribed",
+          "value": "1"
+        }
+      ],
+      "destination": "/subscription-confirmed",
+      "statusCode": 302
+    },
+    {
+      "source": "/es/donate/",
+      "has": [
+        {
+          "type": "query",
+          "key": "subscribed",
+          "value": "1"
+        }
+      ],
+      "destination": "/es/suscripcion-confirmada",
+      "statusCode": 302
+    },
+    {
+      "source": "/ko/donate/",
+      "has": [
+        {
+          "type": "query",
+          "key": "subscribed",
+          "value": "1"
+        }
+      ],
+      "destination": "/ko/subscription-confirmed",
+      "statusCode": 302
+    },
+    {
+      "source": "/fr/donate/",
+      "has": [
+        {
+          "type": "query",
+          "key": "subscribed",
+          "value": "1"
+        }
+      ],
+      "destination": "/fr/abonnement-confirme",
+      "statusCode": 302
+    },
+    {
+      "source": "/community-support/spain/",
+      "destination": "/es/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/education-funding/thank-you/",
+      "destination": "/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/education-funding/thank-you/",
+      "destination": "/es/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/fundadores/",
+      "destination": "/es/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/how-to-open/",
+      "destination": "/es/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/",
+      "destination": "/es/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/florida/",
+      "destination": "/es/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/fondo/",
+      "destination": "/es/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/fund/",
+      "destination": "/es/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/guide/",
+      "destination": "/es/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/laboratorio-stem-rv/",
+      "destination": "/es/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/panama-san-buenaventura/",
+      "destination": "/es/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/stem-vr-lab/",
+      "destination": "/es/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools/tarragona/",
+      "destination": "/es/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/evaluacion-diagnostica/",
+      "destination": "/es/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/founders/",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/how-to-open/",
+      "destination": "/fr/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/",
+      "destination": "/fr/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/florida/",
+      "destination": "/fr/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/fondo/",
+      "destination": "/fr/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/fund/",
+      "destination": "/fr/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/guide/",
+      "destination": "/fr/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/laboratorio-stem-rv/",
+      "destination": "/fr/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/panama-san-buenaventura/",
+      "destination": "/fr/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/stem-vr-lab/",
+      "destination": "/fr/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools/tarragona/",
+      "destination": "/fr/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/funders/",
+      "destination": "/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-open/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/how-to-open/",
+      "destination": "/ko/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/",
+      "destination": "/ko/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/florida/",
+      "destination": "/ko/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/fondo/",
+      "destination": "/ko/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/fund/",
+      "destination": "/ko/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/guide/",
+      "destination": "/ko/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/laboratorio-stem-rv/",
+      "destination": "/ko/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/panama-san-buenaventura/",
+      "destination": "/ko/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/stem-vr-lab/",
+      "destination": "/ko/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools/tarragona/",
+      "destination": "/ko/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/",
+      "destination": "/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/florida/",
+      "destination": "/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/fondo/",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/fund/",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/guide/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/laboratorio-stem-rv/",
+      "destination": "/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/panama-san-buenaventura/",
+      "destination": "/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/stem-vr-lab/",
+      "destination": "/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools/tarragona/",
+      "destination": "/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources/microschools-2025-sector-analysis/",
+      "destination": "/impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/scholarships/spain/",
+      "destination": "/es/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/terminos-de-servicio/",
+      "destination": "/es/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/transparencia/",
+      "destination": "/es/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/youth-readiness/",
+      "destination": "/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/microschools-pilot/",
+      "destination": "/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/donate/",
+      "destination": "/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/mission/",
+      "destination": "/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/subscription-confirmed/",
+      "destination": "/subscription-confirmed",
+      "statusCode": 301
+    },
+    {
+      "source": "/impact/",
+      "destination": "/impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/",
+      "destination": "/ko",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/",
+      "destination": "/fr",
+      "statusCode": 301
+    },
+    {
+      "source": "/education-funding/",
+      "destination": "/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/",
+      "destination": "/es",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/thank-you",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/",
+      "destination": "/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/transparency/",
+      "destination": "/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/microschools-pilot/",
+      "destination": "/ko/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/donate/",
+      "destination": "/ko/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/mission/",
+      "destination": "/ko/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/subscription-confirmed/",
+      "destination": "/ko/subscription-confirmed",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/impact/",
+      "destination": "/ko/impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/education-funding/",
+      "destination": "/ko/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/privacy/",
+      "destination": "/ko/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/about/",
+      "destination": "/ko/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/thank-you/",
+      "destination": "/ko/thank-you",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/contact/",
+      "destination": "/ko/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/programs/",
+      "destination": "/ko/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/terms/",
+      "destination": "/ko/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/transparency/",
+      "destination": "/ko/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/projects/tarragona/",
+      "destination": "/ko/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/microschools-pilot/",
+      "destination": "/fr/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/donate/",
+      "destination": "/fr/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/mission/",
+      "destination": "/fr/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/impact/",
+      "destination": "/fr/impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/education-funding/",
+      "destination": "/fr/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/abonnement-confirme/",
+      "destination": "/fr/abonnement-confirme",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/privacy/",
+      "destination": "/fr/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/about/",
+      "destination": "/fr/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/merci/",
+      "destination": "/fr/merci",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/contact/",
+      "destination": "/fr/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/programs/",
+      "destination": "/fr/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/terms/",
+      "destination": "/fr/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/transparency/",
+      "destination": "/fr/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/projects/tarragona/",
+      "destination": "/fr/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/microschools-pilot/",
+      "destination": "/es/microschools-pilot",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/donate/",
+      "destination": "/es/donate",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/mission/",
+      "destination": "/es/mission",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/impact/",
+      "destination": "/es/impact",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/education-funding/",
+      "destination": "/es/education-funding",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/gracias/",
+      "destination": "/es/gracias",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/privacy/",
+      "destination": "/es/privacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/suscripcion-confirmada/",
+      "destination": "/es/suscripcion-confirmada",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/about/",
+      "destination": "/es/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/contact/",
+      "destination": "/es/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/programs/",
+      "destination": "/es/programs",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/terms/",
+      "destination": "/es/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/transparency/",
+      "destination": "/es/transparency",
+      "statusCode": 301
+    },
+    {
+      "source": "/es/projects/tarragona/",
+      "destination": "/es/projects/tarragona",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/tarragona/",
+      "destination": "/projects/tarragona",
+      "statusCode": 301
+    },
+    {
       "source": "/about.html",
       "destination": "/about",
       "statusCode": 301
