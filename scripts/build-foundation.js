@@ -33,10 +33,10 @@ function render(lang, key) {
   const legalBlock = `<strong>${legal}</strong>${p(ids)}${p(address)}${p(t.board)}`;
   const noticeBlock = `<p class="notice" lang="en">${notice}</p>${p(t.deduction)}`;
   const apply = link(r.contact,t.apply,'button secondary');
-  const projectLinks = ['florida','tarragona'].map(project=>link(r[project],t.titles[project],'button secondary'));
+  const projectLinks = ['florida','tarragona'].map(project=>link(r[project],t.titles[project]));
   const fund = key==='florida'?'florida-pilot':key==='tarragona'?'tarragona':'general';
   const newsletter = `<section class="panel newsletter" id="newsletter"><h2>${escape(t.subscribe)}</h2><form action="/api/subscribe" method="post" data-fund="${fund}" data-pending="${escape(t.pending)}" data-failure="${escape(t.failure)}" data-disabled="${escape(t.disabled)}"><label>${escape(t.name)}<input name="name" autocomplete="name" required minlength="2" maxlength="120"></label><label>${escape(t.email)}<input name="email" autocomplete="email" type="email" required maxlength="254"></label><label class="trap" aria-hidden="true">Website<input name="website_hp" tabindex="-1" autocomplete="off"></label><input type="hidden" name="locale" value="${lang}"><input type="hidden" name="fund" value="${fund}"><label class="check"><input type="checkbox" name="consent" required><span>${escape(t.consent)} ${link(r.privacy,t.titles.privacy)}</span></label><button class="button" type="submit" disabled>${escape(t.subscribe)}</button><p class="feedback" role="status" aria-live="polite"></p></form></section>`;
-  const cards = `<div class="projects">${['florida','tarragona'].map(project=>`<article class="panel"><p class="eyebrow">${escape(project==='florida'?t.threeMonths:t.yearOne)}</p><h2>${link(r[project],t.titles[project])}</h2><p class="amount">${usd(totals[project])}</p>${p(t[project])}${link(r[project],t.secondary,'button secondary')}</article>`).join('')}</div>`;
+  const cards = `<div class="projects">${['florida','tarragona'].map(project=>`<article class="panel"><p class="eyebrow">${escape(project==='florida'?t.threeMonths:t.yearOne)}</p><h2>${link(r[project],t.titles[project])}</h2><p class="amount">${usd(totals[project])}</p>${p(t[project])}</article>`).join('')}</div>`;
   let body='';
   if (kind(key)) {
     const labels=key==='florida'?t.flBudget:t.taBudget;
@@ -53,9 +53,9 @@ function render(lang, key) {
       contact:`<section class="panel">${p(t.application)}${actions(...['florida','tarragona'].map(pr=>link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,`${t.apply} · ${t.titles[pr]}`,'button secondary')))}${p('info@chanakfoundation.org')}</section>${newsletter}`,
       donate:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel"><h2>${link(r[pr],t.titles[pr])}</h2>${p(t[pr])}${link(payment[pr],t.donate,'button')}</article>`).join('')}</div><section class="panel">${p(t.recipient)}${noticeBlock}</section>${newsletter}`,
       terms:`<section class="panel">${p(t.recipient)}${p(t.deduction)}${link(r.privacy,t.titles.privacy)}</section>`,
-      funding:actions(link(r.florida,t.titles.florida,'button secondary'),apply)+newsletter,
-      confirmed:actions(link(r.home,'Chanak Foundation','button secondary')),
-      thanks:`<section class="panel">${p(t.noPayment)}${p(t.recipient)}${noticeBlock}</section>${actions(link(r.home,'Chanak Foundation','button secondary'))}`,
+      funding:actions(link(r.florida,t.titles.florida),apply)+newsletter,
+      confirmed:actions(link(r.home,'Chanak Foundation')),
+      thanks:`<section class="panel">${p(t.noPayment)}${p(t.recipient)}${noticeBlock}</section>${actions(link(r.home,'Chanak Foundation'))}`,
     };
     body=bodies[key];
   }

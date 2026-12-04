@@ -18,7 +18,7 @@ module.exports = {
     name:'Name', email:'Email', consent:'I agree to receive emails from Chanak TrainUp Education, Inc. and understand I can unsubscribe.', pending:'Check your email and click the confirmation link to subscribe.', failure:'We could not submit your request. Please try again or email us.', disabled:'Newsletter registration is currently unavailable.',
     privacyText:['We receive the information you provide when you contact us or request newsletter updates. Newsletter sign-up requires email confirmation. Payments are handled by Stripe; this site does not collect card numbers.','We use the information to respond to inquiries, administer donations and send updates you requested. Brevo provides email delivery. Optional Google measurement is enabled only if you allow it through Privacy choices.','You can unsubscribe from updates or email us about access, correction or deletion. We retain records as needed for these purposes and applicable obligations. An adult should contact us on behalf of a child; do not email sensitive student records.'],
     application:'Please include the project name, whether you are a family or a church, and the best way to contact you. A request does not reserve a place or award funding.',
-    secondary:'Project information', noPayment:'If you reached this page directly, it does not verify a payment.',
+    noPayment:'If you reached this page directly, it does not verify a payment.',
   },
   es: {
     menu:'Menú', language:'Idioma', skip:'Ir al contenido', projects:'Proyectos', donate:'Donar', apply:'Postular como iglesia o familia', subscribe:'Suscribirse al boletín', privacyOptions:'Opciones de privacidad', accept:'Permitir medición opcional', decline:'Rechazar medición opcional',
@@ -36,7 +36,7 @@ module.exports = {
     name:'Nombre', email:'Correo electrónico', consent:'Acepto recibir correos de Chanak TrainUp Education, Inc. y entiendo que puedo darme de baja.', pending:'Revisa tu correo y pulsa el enlace para confirmar la suscripción.', failure:'No pudimos enviar tu solicitud. Inténtalo otra vez o escríbenos por correo.', disabled:'El formulario de suscripción no está disponible en este momento.',
     privacyText:['Recibimos la información que facilitas al contactarnos o pedir novedades. La suscripción requiere confirmar el correo. Stripe gestiona los pagos y este sitio no recopila números de tarjeta.','Usamos la información para responder a consultas, gestionar donaciones y enviar novedades solicitadas. Brevo presta el servicio de envío. La medición opcional de Google solo se activa si la permites en las opciones de privacidad.','Puedes darte de baja o escribirnos para solicitar acceso, corrección o eliminación. Conservamos los datos por el tiempo necesario para estas finalidades y las obligaciones aplicables. Un adulto debe escribir en nombre de un menor. Evita enviar expedientes sensibles de estudiantes por correo.'],
     application:'Indica el proyecto, si postulas como familia o como iglesia y cómo contactarte. Esta solicitud no reserva una plaza ni concede fondos.',
-    secondary:'Ver proyecto', noPayment:'Si abriste esta página directamente, esta visita no verifica un pago.',
+    noPayment:'Si abriste esta página directamente, esta visita no verifica un pago.',
   },
   ko: {
     menu:'메뉴', language:'언어', skip:'본문으로 이동', projects:'프로젝트', donate:'후원하기', apply:'교회 또는 가정으로 지원하기', subscribe:'소식 받기', privacyOptions:'개인정보 설정', accept:'선택적 측정 허용', decline:'선택적 측정 거부',
@@ -54,7 +54,7 @@ module.exports = {
     name:'이름', email:'이메일', consent:'Chanak TrainUp Education, Inc.의 이메일 수신에 동의하며 언제든지 구독을 취소할 수 있음을 이해합니다.', pending:'받은 편지함에서 구독 확인 링크를 눌러 주세요.', failure:'요청을 처리하지 못했습니다. 다시 시도하거나 이메일로 문의해 주세요.', disabled:'현재 구독 신청을 이용할 수 없습니다.',
     privacyText:['문의하거나 소식을 신청할 때 제공한 정보를 받습니다. 소식 신청에는 이메일 확인이 필요합니다. 결제는 Stripe가 처리하며 이 사이트는 카드 번호를 수집하지 않습니다.','문의 응답, 후원 관리 및 요청한 소식 발송에 정보를 사용합니다. 이메일은 Brevo를 통해 발송합니다. 개인정보 설정에서 허용한 경우에만 선택적 Google 측정을 사용합니다.','구독을 취소하거나 열람·정정·삭제를 이메일로 요청할 수 있습니다. 정보는 목적과 법적 의무에 필요한 기간 동안 보관합니다. 아동을 대신해 성인이 문의해 주세요. 민감한 학생 기록은 이메일로 보내지 마세요.'],
     application:'프로젝트 이름, 가정 또는 교회 여부와 연락 방법을 알려 주세요. 지원 요청만으로 자리나 장학금이 보장되지는 않습니다.',
-    secondary:'프로젝트 보기', noPayment:'이 페이지에 직접 접속한 경우 결제 완료를 확인할 수 없습니다.',
+    noPayment:'이 페이지에 직접 접속한 경우 결제 완료를 확인할 수 없습니다.',
   },
   fr: {
     menu:'Menu', language:'Langue', skip:'Aller au contenu', projects:'Projets', donate:'Faire un don', apply:'Candidater comme église ou famille', subscribe:'S’abonner à la lettre d’information', privacyOptions:'Choix de confidentialité', accept:'Autoriser la mesure facultative', decline:'Refuser la mesure facultative',
@@ -72,6 +72,6 @@ module.exports = {
     name:'Nom', email:'Adresse e-mail', consent:'J’accepte de recevoir les e-mails de Chanak TrainUp Education, Inc. et comprends que je peux me désabonner.', pending:'Consultez votre messagerie et cliquez sur le lien pour confirmer votre abonnement.', failure:'Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous.', disabled:'L’inscription à la lettre d’information est temporairement indisponible.',
     privacyText:['Nous recevons les informations que vous communiquez pour nous contacter ou recevoir nos nouvelles. L’abonnement requiert une confirmation par e-mail. Stripe traite les paiements. Le site ne collecte pas les numéros de carte.','Nous utilisons les informations pour répondre, administrer les dons et envoyer les nouvelles demandées. Brevo assure l’envoi des e-mails. La mesure facultative de Google est activée uniquement après votre choix dans les options de confidentialité.','Vous pouvez vous désabonner ou demander l’accès, la correction ou la suppression par e-mail. Nous conservons les données le temps nécessaire à ces usages et aux obligations applicables. Un adulte doit écrire pour un enfant. Évitez les dossiers scolaires sensibles par e-mail.'],
     application:'Indiquez le projet, si vous représentez une famille ou une église, et comment vous joindre. Une candidature ne réserve aucune place et n’attribue aucune aide.',
-    secondary:'Voir le projet', noPayment:'L’accès direct à cette page ne permet pas de vérifier un paiement.',
+    noPayment:'L’accès direct à cette page ne permet pas de vérifier un paiement.',
   },
 };
