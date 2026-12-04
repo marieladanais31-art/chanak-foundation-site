@@ -1,6 +1,6 @@
 # Campañas de búsqueda para los proyectos de Chanak Foundation
 
-El archivo [microschool-projects.csv](microschool-projects.csv) contiene cuatro campañas nuevas en pausa. Todos los destinos y enlaces de sitio usan el dominio de la Fundación. Los presupuestos son valores de prueba en USD para la importación, no presupuestos aplicados.
+El archivo [microschool-projects.csv](microschool-projects.csv) contiene cuatro campañas nuevas en pausa. Todos los destinos y enlaces de sitio usan el dominio de la Fundación. Cada campaña tiene un presupuesto diario de US$100 en el archivo de importación.
 
 | Campaña | Público y zona | Acción que interesa |
 | --- | --- | --- |
