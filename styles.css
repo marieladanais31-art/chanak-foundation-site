@@ -1372,3 +1372,46 @@ section[id] { scroll-margin-top: 95px; }
     justify-content: flex-start;
   }
 }
+
+main > .foundation-page-intro {
+  color: var(--ink);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(2.75rem, 6vw, 4.7rem);
+}
+
+main > .foundation-page-intro h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.18;
+}
+
+main > .foundation-page-intro .eyebrow {
+  color: var(--primary);
+}
+
+main > .foundation-page-intro .hero-lead {
+  color: var(--ink-soft);
+}
+
+main > .foundation-page-intro .hero-grid {
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+main > .foundation-page-intro .hero-media {
+  box-shadow: 0 12px 28px rgba(21, 51, 96, 0.1);
+}
+
+@media (max-width: 900px) {
+  .site-header .site-nav {
+    visibility: hidden;
+    z-index: 1;
+    max-height: min(65vh, 32rem);
+    overflow-y: auto;
+  }
+
+  .site-header .nav-wrap.nav-open .site-nav {
+    visibility: visible;
+  }
+}

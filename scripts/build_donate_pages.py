@@ -94,7 +94,7 @@ def head(lang, t, title, desc, url_map, noindex=False):
 <script>if (typeof gtag === 'function') { gtag('event', 'conversion', { 'send_to': 'AW-18109980849/OJC0CI7GvqQdELHBwbtD' }); }</script>
 ''' if noindex else ''
     return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" data-static-locale>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -103,10 +103,11 @@ def head(lang, t, title, desc, url_map, noindex=False):
 {conv}  <title>{e(title)}</title>
   <meta name="description" content="{e(desc)}" />
 {robots}  <link rel="canonical" href="{SITE}{clean(url_map[lang])}">
-{alts}{fonts}  <link rel="stylesheet" href="/styles.css?v=20261107d" />
+{alts}{fonts}  <link rel="stylesheet" href="/styles.css?v=20261204layout" />
   <link rel="stylesheet" href="/assets/donate.css?v=1" />
   <link rel="icon" type="image/svg+xml" href="/assets/chanak_logo_embedded.svg">
   <link rel="manifest" href="/site.webmanifest">
+  <script src="/site.js?v=20261204layout" defer></script>
 </head>
 '''
 
@@ -161,7 +162,7 @@ def donate_page(lang):
       </form>'''
     return (head(lang, t, t['title'], t['desc'], URL) + header(lang, t, URL) + f'''{t['todo']}
 <main id="main">
-  <section class="donate-hero"><div class="container center-copy">
+  <section class="donate-hero foundation-page-intro"><div class="container center-copy">
     <h1>{e(t['h1'])}</h1>
     <p class="hero-lead">{e(t['lead'])}</p>
   </div></section>

@@ -2,10 +2,12 @@
   const STORAGE_KEY = 'siteLocale';
   const SUPPORTED = ['en', 'es', 'fr', 'pt'];
   const MOBILE_BREAKPOINT = 900;
+  const staticLocale = document.documentElement.hasAttribute('data-static-locale');
   const labels = {
     en: { about: 'About', mission: 'Mission', programs: 'Programs', impact: 'Impact', contact: 'Contact', donate: 'Donate', language: 'Language', menu: 'Menu', closeMenu: 'Close menu', privacy: 'Privacy Policy', terms: 'Terms of Use' },
     es: { about: 'Nosotros', mission: 'Misión', programs: 'Programas', impact: 'Impacto', contact: 'Contacto', donate: 'Donar', language: 'Idioma', menu: 'Menú', closeMenu: 'Cerrar menú', privacy: 'Política de privacidad', terms: 'Términos de uso' },
     fr: { about: 'À propos', mission: 'Mission', programs: 'Programmes', impact: 'Impact', contact: 'Contact', donate: 'Faire un don', language: 'Langue', menu: 'Menu', closeMenu: 'Fermer le menu', privacy: 'Politique de confidentialité', terms: "Conditions d'utilisation" },
+    ko: { menu: '메뉴', closeMenu: '메뉴 닫기' },
     pt: { about: 'Sobre', mission: 'Missão', programs: 'Programas', impact: 'Impacto', contact: 'Contato', donate: 'Doar', language: 'Idioma', menu: 'Menu', closeMenu: 'Fechar menu', privacy: 'Política de privacidade', terms: 'Termos de uso' }
   };
 
@@ -17,6 +19,7 @@
   };
 
   function getLocale() {
+    if (staticLocale) return document.documentElement.lang;
     const params = new URLSearchParams(window.location.search);
     const fromQuery = params.get('lang');
     if (SUPPORTED.includes(fromQuery)) return fromQuery;
@@ -73,6 +76,7 @@
     if (!navWrap || !toggle) return;
     navWrap.classList.remove('nav-open');
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', (labels[getLocale()] || labels.en).menu);
   }
 
   function ensureMobileMenu() {
@@ -84,7 +88,7 @@
     let toggle = navWrap.querySelector('.nav-toggle');
     if (!toggle) {
       toggle = document.createElement('button');
-      toggle.type = 'button'; toggle.className = 'nav-toggle'; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', nav.id); toggle.setAttribute('aria-label', 'Menu');
+      toggle.type = 'button'; toggle.className = 'nav-toggle'; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', nav.id); toggle.setAttribute('aria-label', (labels[getLocale()] || labels.en).menu);
       toggle.innerHTML = '<span class="nav-toggle-icon" aria-hidden="true"></span>';
       navWrap.insertBefore(toggle, nav);
       toggle.addEventListener('click', function () {
@@ -148,6 +152,11 @@
       replaceImage('#our-approach img', 'assets/program-stem-lego.jpg', 'Students collaborating on a hands-on STEM project with adult guidance', 'Hands-on learning, collaboration and individualized support.');
       replaceImage('#partnerships-local-collaboration img', 'assets/community-family-gathering.jpg', 'Families and local partners gathered for a community activity', 'Local relationships turn resources into sustainable community participation.');
     }
+  }
+
+  if (staticLocale) {
+    ensureMobileMenu();
+    return;
   }
 
   const initialLocale = getLocale();
