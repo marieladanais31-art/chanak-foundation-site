@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {"source": "/donate", "has": [{"type": "query", "key": "subscribed", "value": "1"}], "destination": "/subscription-confirmed", "permanent": false},
+    {"source": "/es/donate", "has": [{"type": "query", "key": "subscribed", "value": "1"}], "destination": "/es/suscripcion-confirmada", "permanent": false},
+    {"source": "/ko/donate", "has": [{"type": "query", "key": "subscribed", "value": "1"}], "destination": "/ko/subscription-confirmed", "permanent": false},
+    {"source": "/fr/donate", "has": [{"type": "query", "key": "subscribed", "value": "1"}], "destination": "/fr/abonnement-confirme", "permanent": false},
     {
       "source": "/dual-diploma-espana(.*)",
       "destination": "/scholarships/spain/",

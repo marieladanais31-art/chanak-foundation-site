@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
       headers: { 'api-key': key, 'Content-Type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         email, includeListIds: [listId], templateId: templates[locale],
-        redirectionUrl: `${L.siteUrl()}${L.PATHS.donate[locale]}?subscribed=1`,
+        redirectionUrl: `${L.siteUrl()}${L.PATHS.subscribed[locale]}`,
         attributes: { FIRSTNAME: name, ORGANIZATION: String(b.organization || '').slice(0, 160), LANGUAGE: locale, INTEREST: interest },
       }),
     });

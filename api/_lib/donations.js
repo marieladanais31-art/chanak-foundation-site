@@ -33,6 +33,7 @@ const MAX_AMOUNT = 100000; // USD
 const PATHS = {
   donate: { en: '/donate', es: '/es/donate', ko: '/ko/donate', fr: '/fr/donate' },
   thanks: { en: '/thank-you', es: '/es/gracias', ko: '/ko/thank-you', fr: '/fr/merci' },
+  subscribed: { en: '/subscription-confirmed', es: '/es/suscripcion-confirmada', ko: '/ko/subscription-confirmed', fr: '/fr/abonnement-confirme' },
 };
 
 function siteUrl() {
