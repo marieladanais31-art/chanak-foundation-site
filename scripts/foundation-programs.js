@@ -7,6 +7,7 @@ module.exports = {
     youthPlan: 'Program activities',
     contact: 'Contact the Foundation',
     archive: 'A community meeting in rural Panama, from the Chanak archive',
+    activity: 'Young people working together during a Chanak learning activity',
     panama: {
       title: 'Panama Rural Microschools',
       summary: 'A proposed Christian Microschool pilot for middle and high school students in hard-to-reach communities, starting with Chimán as a priority area and exploring other rural communities in Panama’s interior.',
@@ -24,7 +25,7 @@ module.exports = {
     youth: {
       title: 'Chanak Saint Cloud Youth Life & Career Readiness Program',
       summary: 'A planned four-week program in St. Cloud, Florida, for high school students ages 16–18 preparing for their first job or volunteer role.',
-      status: 'Planned · Funding pending',
+      status: 'In preparation',
       heading: 'Practical preparation for a first job',
       detail: 'The bilingual English and Spanish program combines four in-person sessions with 16 online lessons. Students build a first résumé, practice interviews and workplace communication, and explore local volunteering.',
       plan: [
@@ -33,7 +34,6 @@ module.exports = {
         ['Apply the skills', 'Identify a realistic job or volunteer opportunity and prepare a personal action plan.'],
       ],
       outcomes: 'Track participation, completed résumés, interview practice and individual action plans.',
-      funding: 'Walmart Spark Good Local Grants funding for this St. Cloud program is pending confirmation. Cohort dates and venue will be shared once confirmed.',
       invitation: 'Families and local organizations can contact the Foundation for program information or to discuss community participation.',
     },
   },
@@ -43,6 +43,7 @@ module.exports = {
     youthPlan: 'Actividades del programa',
     contact: 'Contactar con la Fundación',
     archive: 'Encuentro comunitario en una zona rural de Panamá. Archivo de Chanak.',
+    activity: 'Jóvenes colaborando en una actividad educativa de Chanak. Foto de archivo.',
     panama: {
       title: 'Microschools rurales de Panamá',
       summary: 'Proyecto piloto de Microschool cristiana para estudiantes de premedia y media (Middle y High School) en zonas de difícil acceso, con Chimán como área prioritaria y la posibilidad de llegar a otras comunidades del interior.',
@@ -60,7 +61,7 @@ module.exports = {
     youth: {
       title: 'Programa Chanak de Preparación Laboral y Habilidades para la Vida de St. Cloud',
       summary: 'Programa previsto de cuatro semanas en St. Cloud, Florida, para jóvenes de 16 a 18 años que se preparan para su primer empleo o experiencia de voluntariado.',
-      status: 'En preparación · Financiación pendiente',
+      status: 'En preparación',
       heading: 'Herramientas para el primer empleo',
       detail: 'El programa bilingüe, en inglés y español, combina cuatro encuentros presenciales y 16 lecciones en línea. Los jóvenes preparan su primer currículum, practican entrevistas y comunicación laboral, y exploran opciones de voluntariado local.',
       plan: [
@@ -69,7 +70,6 @@ module.exports = {
         ['Poner lo aprendido en práctica', 'Identificar una oportunidad viable de empleo o voluntariado y preparar un plan personal de acción.'],
       ],
       outcomes: 'Se prevé registrar la participación, los currículums terminados, las prácticas de entrevista y los planes personales de acción.',
-      funding: 'El apoyo de Walmart Spark Good Local Grants para este programa en St. Cloud está pendiente de confirmación. Las fechas y la sede del grupo se comunicarán cuando estén confirmadas.',
       invitation: 'Las familias y entidades locales pueden escribir a la Fundación para conocer el programa o conversar sobre cómo participar.',
     },
   },
@@ -79,6 +79,7 @@ module.exports = {
     youthPlan: '프로그램 활동',
     contact: '재단에 문의하기',
     archive: '파나마 농촌 지역의 주민 모임. Chanak 기록 사진.',
+    activity: 'Chanak 교육 활동에서 협력하는 청소년들. 기록 사진.',
     panama: {
       title: '파나마 농촌 Microschool',
       summary: '교통이 불편한 지역의 중·고등학생을 위한 기독교 Microschool 시범 사업입니다. 치만(Chimán)을 우선 검토하며 파나마 내륙의 다른 농촌 지역도 살펴봅니다.',
@@ -96,7 +97,7 @@ module.exports = {
     youth: {
       title: 'Chanak 세인트클라우드 청소년 생활·진로 준비 프로그램',
       summary: '미국 플로리다주 세인트클라우드에서 첫 취업이나 자원봉사를 준비하는 16~18세 고등학생을 위한 4주 프로그램을 준비하고 있습니다.',
-      status: '준비 중 · 후원 확정 대기',
+      status: '준비 중',
       heading: '첫 취업을 위한 실질적인 준비',
       detail: '영어와 스페인어로 대면 모임 4회와 온라인 수업 16회를 제공합니다. 첫 이력서를 작성하고 면접과 직장 내 소통을 연습하며 지역 자원봉사 기회를 알아봅니다.',
       plan: [
@@ -105,7 +106,6 @@ module.exports = {
         ['배운 기술 적용', '도전할 만한 취업 또는 자원봉사 기회를 찾고 개인별 실천 계획을 만듭니다.'],
       ],
       outcomes: '참여 현황, 이력서 완성, 면접 연습, 개인별 실천 계획을 기록합니다.',
-      funding: '세인트클라우드 프로그램에 대한 Walmart Spark Good Local Grants 지원은 확정 대기 중입니다. 일정과 장소는 확정 후 안내합니다.',
       invitation: '가정과 지역 단체는 프로그램 안내 및 참여 방법에 대해 재단에 문의할 수 있습니다.',
     },
   },
@@ -115,6 +115,7 @@ module.exports = {
     youthPlan: 'Activités du programme',
     contact: 'Contacter la Fondation',
     archive: 'Rencontre communautaire en milieu rural au Panama. Archives de Chanak.',
+    activity: 'Des jeunes collaborent pendant une activité éducative de Chanak. Photo d’archives.',
     panama: {
       title: 'Microschools rurales du Panama',
       summary: 'Un projet pilote de Microschool chrétienne pour les collégiens et lycéens des zones difficiles d’accès. Chimán est la zone prioritaire, avec d’autres communautés rurales de l’intérieur du pays à étudier.',
@@ -132,7 +133,7 @@ module.exports = {
     youth: {
       title: 'Programme Chanak de préparation à la vie active pour les jeunes de St. Cloud',
       summary: 'Un programme de quatre semaines en préparation à St. Cloud, en Floride, pour les lycéens de 16 à 18 ans qui se préparent à un premier emploi ou à une mission de bénévolat.',
-      status: 'En préparation · Financement en attente',
+      status: 'En préparation',
       heading: 'Se préparer à un premier emploi',
       detail: 'Proposé en anglais et en espagnol, le programme combine quatre rencontres en présentiel et seize leçons en ligne. Les jeunes rédigent un premier CV, s’exercent aux entretiens et à la communication professionnelle, puis explorent le bénévolat local.',
       plan: [
@@ -141,7 +142,6 @@ module.exports = {
         ['Mettre en pratique les acquis', 'Identifier une possibilité réaliste d’emploi ou de bénévolat et préparer un plan d’action personnel.'],
       ],
       outcomes: 'Suivre la participation, les CV finalisés, les simulations d’entretien et les plans d’action individuels.',
-      funding: 'Le financement Walmart Spark Good Local Grants pour ce programme à St. Cloud est en attente de confirmation. Les dates et le lieu seront communiqués une fois confirmés.',
       invitation: 'Les familles et les organisations locales peuvent contacter la Fondation pour en savoir plus sur le programme ou les modalités de participation.',
     },
   },

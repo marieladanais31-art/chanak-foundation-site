@@ -21,6 +21,7 @@ const photos = {
   mariela: { name: 'mariela-speaking-800.webp', height: 533 },
   church: { name: 'team-church-spain-800.webp', height: 523 },
   panama: { name: 'pa-community-meeting-800.webp', height: 600 },
+  programs: { name: 'program-teamwork-circle-800.webp', height: 1067 },
 };
 const slugs = {
   home:['','','',''],about:'about',mission:'mission',programs:'programs',impact:'impact',transparency:'transparency',privacy:'privacy',contact:'contact',donate:'donate',terms:'terms',funding:'education-funding',florida:'microschools-pilot',tarragona:'projects/tarragona',
@@ -51,7 +52,7 @@ function render(lang, key) {
   const audiences = group(pc.audiences, `<div class="audience-grid">${pc.audiencesList.map(([label,detail])=>`<article><h3>${escape(label)}</h3>${p(detail)}</article>`).join('')}</div>${actions(apply,scholarshipLink)}`, 'project-section');
   const photo = (id, priority=false) => {
     const {name,height}=photos[id];
-    const caption=id==='panama'?programs.archive:story[id];
+    const caption=id==='panama'?programs.archive:id==='programs'?programs.activity:story[id];
     return `<figure class="story-photo"><img src="/assets/${name}" width="800" height="${height}" alt="" decoding="async" ${priority?'fetchpriority="high"':'loading="lazy"'}><figcaption>${escape(caption)}</figcaption></figure>`;
   };
   const storySection = (heading, text, image, extra='') => `<section class="story-section"><div class="story-text"><h2>${escape(heading)}</h2>${p(text)}${extra}</div>${photo(image)}</section>`;
@@ -66,7 +67,7 @@ function render(lang, key) {
     return `<article class="panel project-card project-${id}"><h3>${link(r[id],title)}</h3><div class="project-facts"><span>${escape(status)}</span></div>${p(summary)}</article>`;
   };
   const cards = `<section class="project-section" id="projects"><h2>${escape(pc.projectsTitle)}</h2><div class="projects microschool-projects">${['florida','tarragona'].map(project=>`<article class="panel project-card project-${project}"><h3>${link(r[project],t.titles[project])}</h3>${projectFacts(project)}${p(t[project])}</article>`).join('')}${programCard('panama')}</div></section>`;
-  const youthSection = group(programs.trackTitle,programCard('youth'),'project-section');
+  const youthSection = `<section class="project-section youth-section" id="youth"><h2>${escape(programs.trackTitle)}</h2>${programCard('youth')}</section>`;
   const emailProgram = (id) => link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(programs[id].title)}`,programs.contact,'button secondary');
   const programContact = (id) => `<article class="panel" id="${id}"><h2>${link(r[id],programs[id].title)}</h2>${p(programs[id].invitation)}${emailProgram(id)}</article>`;
   let body='';
@@ -76,11 +77,8 @@ function render(lang, key) {
     body=steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+newsletter;
     if (key==='tarragona') body=storySection(story.tarragonaTitle,story.tarragona,'church')+body;
   } else if (program) {
-    const introduction = key==='panama'
-      ? storySection(program.heading,program.detail,'panama')
-      : group(program.heading,p(program.detail));
-    body=introduction+steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)+group(pc.tracking,p(program.outcomes))
-      +group(pc.audiences,(program.funding?p(program.funding):'')+p(program.invitation)+emailProgram(key))+newsletter;
+    body=group(program.heading,p(program.detail))+steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)+group(pc.tracking,p(program.outcomes))
+      +group(pc.audiences,p(program.invitation)+emailProgram(key))+newsletter;
   } else {
     const bodies={
       home:cards+storySection(story.title,story.summary,'mariela',link(r.about,story.nav,'story-link'))+youthSection+steps(pc.purpose,pc.common)+audiences+newsletter,
@@ -100,7 +98,11 @@ function render(lang, key) {
   }
   const privateRoute=key==='confirmed'||key==='thanks';
   const description=program?.summary??(key==='home'?story.intro:key==='about'?story.summary:kind(key)?t[key]:t.texts[key]);
-  const hasHeroPhoto=key==='home'||key==='about';
+  const heroPhoto={home:'team',about:'team',programs:'programs',panama:'panama'}[key];
+  const heroActions=kind(key)?projectFacts(key)+actions(scholarshipLink,apply)
+    :key==='home'?actions(scholarshipLink,apply)
+    :key==='programs'?actions(link('#projects',pc.projectsTitle,'button'),link('#youth',programs.trackTitle,'button secondary'))
+    :program?actions(emailProgram(key)):'';
   const navKeys=['about','mission','programs','impact','transparency','contact','donate'];
   const activeNav=program||kind(key)?'programs':key;
   const langLinks=locales.map(code=>`<a href="${routes[code][key]}" lang="${code}" hreflang="${code}"${code===lang?' aria-current="true"':''}>${names[code]}</a>`).join('');
@@ -116,13 +118,13 @@ function render(lang, key) {
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=4">
+  <link rel="stylesheet" href="/assets/foundation.css?v=5">
   <script src="/assets/foundation.js?v=2" defer></script>
 </head>
 <body data-page="${key}">
 <a class="skip" href="#content">${escape(t.skip)}</a>
 <header class="site-header"><div class="wrap header"><a href="${r.home}" aria-label="Chanak Foundation"><img width="184" height="60" src="/assets/chanak_foundation_logo_transparent.png" alt="Chanak Foundation"></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>${escape(t.menu)}</button><nav class="main-nav" id="main-nav" aria-label="${escape(t.menu)}">${nav}</nav><nav class="language" aria-label="${escape(t.language)}">${langLinks}</nav></div></header>
-<main id="content"><section class="hero${key==='home'?' hero-opening':kind(key)||program?' hero-project':''}"><div class="wrap${hasHeroPhoto?' hero-split':''}"><div><p class="eyebrow">${escape(program?.status??(key==='home'?pc.opening:'Chanak Foundation'))}</p><h1>${escape(title)}</h1>${p(description)}${kind(key)?projectFacts(key)+actions(scholarshipLink,apply):key==='home'?actions(scholarshipLink,apply):''}</div>${hasHeroPhoto?photo('team',true):''}</div></section><div class="wrap content">${body}</div></main>
+<main id="content"><section class="hero${key==='home'?' hero-opening':kind(key)||program?' hero-project':''}"><div class="wrap${heroPhoto?' hero-split':''}"><div><p class="eyebrow">${escape(program?.status??(key==='home'?pc.opening:'Chanak Foundation'))}</p><h1>${escape(title)}</h1>${p(description)}${heroActions}</div>${heroPhoto?photo(heroPhoto,true):''}</div></section><div class="wrap content">${body}</div></main>
 <footer class="site-footer"><div class="wrap footer"><div>${legalBlock}</div><nav aria-label="${escape(t.legalLabel)}">${['about','mission','programs','privacy','transparency','terms','contact'].map(k=>link(r[k],k==='about'?story.nav:t.titles[k])).join('')}<button class="text-button" type="button" data-privacy-open>${escape(t.privacyOptions)}</button></nav></div></footer>
 <dialog id="privacy-choices" aria-label="${escape(t.privacyOptions)}"><p>${escape(t.privacyPrompt)}</p><form method="dialog" class="actions"><button class="button secondary" data-choice="declined">${escape(t.decline)}</button><button class="button" data-choice="granted">${escape(t.accept)}</button></form></dialog>
 </body></html>`;
