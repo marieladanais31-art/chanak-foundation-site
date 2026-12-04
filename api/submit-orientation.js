@@ -1,11 +1,53 @@
 // Vercel Serverless Function: /api/submit-orientation
 // Handles server-side validation, honeypot anti-spam, Supabase RLS persistence, and admin notification.
 
+const floridaLists = {
+  families: { id: 17, name: 'Chanak Foundation | Florida | Familias ESA' },
+  hosts: { id: 18, name: 'Chanak Foundation | Florida | Iglesias anfitrionas' }
+};
+const brevoApi = 'https://api.brevo.com/v3/contacts';
+
+async function verifyBrevoList(list, apiKey) {
+  const response = await fetch(`${brevoApi}/lists/${list.id}`, {
+    headers: { 'api-key': apiKey },
+    signal: AbortSignal.timeout(2500)
+  });
+  return response.ok && (await response.json()).name === list.name;
+}
+
+async function saveFloridaInterest(payload) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey || payload.state_code !== 'florida' || !payload.source_url) return false;
+
+  try {
+    const source = new URL(payload.source_url);
+    if (source.origin !== 'https://chanakfoundation.org' ||
+        !/^\/(?:(?:es|ko|fr)\/)?microschools-pilot\/?$/.test(source.pathname)) return false;
+
+    const audience = source.searchParams.get('interest');
+    if (!Object.hasOwn(floridaLists, audience)) return false;
+    const list = floridaLists[audience];
+    if (!(await verifyBrevoList(list, apiKey))) return false;
+
+    const response = await fetch(brevoApi, {
+      method: 'POST',
+      headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: payload.guardian_email, listIds: [list.id], updateEnabled: true }),
+      signal: AbortSignal.timeout(2500)
+    });
+    if (!response.ok) console.error('[Brevo Contact Error]', response.status);
+    return response.ok;
+  } catch {
+    console.error('[Brevo Contact Error] Unable to save project interest');
+    return false;
+  }
+}
+
 module.exports = async (req, res) => {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Credentials', true);
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
@@ -13,6 +55,18 @@ module.exports = async (req, res) => {
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
+    const apiKey = process.env.BREVO_API_KEY;
+    if (!apiKey) return res.status(200).json({ brevo_ready: false });
+    try {
+      const results = await Promise.all(Object.values(floridaLists).map(list => verifyBrevoList(list, apiKey)));
+      return res.status(200).json({ brevo_ready: results.every(Boolean) });
+    } catch {
+      return res.status(200).json({ brevo_ready: false });
+    }
   }
 
   if (req.method !== 'POST') {
@@ -73,6 +127,7 @@ module.exports = async (req, res) => {
       created_at: new Date().toISOString()
     };
 
+    const brevoSaving = saveFloridaInterest(payload);
     let savedInSupabase = false;
     let emailDispatched = false;
 
@@ -147,7 +202,8 @@ module.exports = async (req, res) => {
       console.warn('[Resend Warning] RESEND_API_KEY not configured.');
     }
 
-    if (!savedInSupabase && !emailDispatched) {
+    const savedInBrevo = await brevoSaving;
+    if (!savedInSupabase && !emailDispatched && !savedInBrevo) {
       return res.status(503).json({ success: false, error: 'Unable to save or deliver this request' });
     }
 
@@ -156,7 +212,8 @@ module.exports = async (req, res) => {
       inquiry_id: require('node:crypto').randomUUID(),
       message: 'Orientation inquiry submitted successfully',
       saved_in_supabase: savedInSupabase,
-      email_dispatched: emailDispatched
+      email_dispatched: emailDispatched,
+      saved_in_brevo: savedInBrevo
     });
   } catch (err) {
     console.error('[Server Error in submit-orientation]', err);
