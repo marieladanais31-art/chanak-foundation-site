@@ -10,6 +10,9 @@ const pilotCopy = require('./foundation-pilot');
 const donorCopy = require('./foundation-donor');
 const stateCopy = require('./foundation-states');
 const homeCopy = require('./foundation-home');
+const impactCopy = require('./foundation-impact');
+const withTitles = (copy) => { for (const [code, extra] of Object.entries(impactCopy)) if (copy[code]) Object.assign(copy[code].titles, extra.titles); };
+withTitles(copy);
 const output = path.join(__dirname, '..', 'public');
 const domain = 'https://chanakfoundation.org';
 const locales = ['en','es','ko','fr'];
@@ -111,17 +114,23 @@ function render(lang, key) {
       .replace(encodeURIComponent(' · Florida Community Pilot'),'').replace(escape(pilot.consent),escape(f.consent));
     return form+cards+`<p data-all-states hidden>${link(r.funding,f.all)}</p>`;
   };
+  const h=homeCopy[lang], im=impactCopy[lang];
+  const fundCard=(id,c,image)=>`<article class="dn-fund">${image}<div><h3>${escape(c.name)}</h3><p class="dn-goal">${escape(c.goal)}</p>${p(c.text)}<ul>${c.items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${actions(link(payment[id],c.give,'button dn-big'))}${link(r[id],c.more)}</div></article>`;
+  const funds=()=>`<section class="dn-section" id="donar"><h2>${escape(h.choose)}</h2><div class="dn-funds">${fundCard('florida',h.fl,pic('fl-aula.webp',1600,892,donorCopy[lang].illustrative))}${fundCard('tarragona',h.ta,pic('tarragona-grupo.jpg',1560,444,h.caption,h.caption))}</div>${p(t.recipient)}${noticeBlock}</section>`;
+  const faq=()=>`<section class="dn-section" id="faq"><h2>${escape(im.faqTitle)}</h2><div class="dn-faq">${im.faq.map(([q,a])=>`<details><summary>${escape(q)}</summary>${p(a)}</details>`).join('')}</div></section>`;
+  const mail=subject=>`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(subject)}`;
   const home = () => {
-    const h=homeCopy[lang];
     const hero=`<section class="dn-hero"><div class="wrap"><div class="dn-split"><div><p class="dn-eyebrow">${escape(h.eyebrow)}</p><h1>${escape(h.headline)}</h1>${p(h.lead)}${actions(link('#donar',h.give,'button dn-big'),link(r.florida+'#iglesias',h.host,'button secondary'))}</div>${pic('fl-manos-lego.jpg',550,350,h.photo,h.photo,' dn-cover')}</div><ul class="dn-trust">${h.trust.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></section>`;
-    const fund=(id,c,image)=>`<article class="dn-fund">${image}<div><h3>${escape(c.name)}</h3><p class="dn-goal">${escape(c.goal)}</p>${p(c.text)}<ul>${c.items.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>${actions(link(payment[id],c.give,'button dn-big'))}${link(r[id],c.more)}</div></article>`;
-    const funds=`<section class="dn-section" id="donar"><h2>${escape(h.choose)}</h2><div class="dn-funds">${fund('florida',h.fl,pic('fl-aula.webp',1600,892,donorCopy[lang].illustrative))}${fund('tarragona',h.ta,pic('tarragona-grupo.jpg',1560,444,h.caption,h.caption))}</div>${p(t.recipient)}${noticeBlock}</section>`;
     const learning=`<section class="dn-section"><h2>${escape(h.learn)}</h2>${dnCards(donorCopy[lang].model)}</section>`;
     const story_=storySection(story.title,story.summary,'mariela',link(r.about,story.nav,'story-link'));
     const other=`<section class="dn-section" id="projects"><h2>${escape(h.other)}</h2><div class="projects">${programCard('panama')}${programCard('youth')}</div></section>`;
     const closing=`<section class="dn-closing"><h2>${escape(h.closing)}</h2>${p(h.closingText)}${actions(link(payment.florida,h.fl.give,'button'),link(payment.tarragona,h.ta.give,'button'))}</section>`;
     const bar=`<a class="dn-bar" href="#donar">${escape(h.give)}</a>`;
-    return {hero, body:funds+learning+story_+other+closing+newsletter+bar};
+    const why=`<section class="dn-section dn-why"><h2>${escape(im.why)}</h2>${p(im.whyText)}</section>`;
+    const how=`<section class="dn-section"><h2>${escape(im.how)}</h2><div class="dn-grid">${im.steps.map(([a,b],i)=>`<div class="dn-step"><strong>${i+1}</strong><h3>${escape(a)}</h3>${p(b)}</div>`).join('')}</div></section>`;
+    const targets=['#donar',r.florida+'#iglesias',mail('Funder pack / Dossier')];
+    const ways=`<section class="dn-section"><h2>${escape(im.ways)}</h2><div class="dn-grid">${im.wayList.map(([a,b,c],i)=>`<article class="dn-card"><h3>${escape(a)}</h3>${p(b)}${actions(link(targets[i],c,i?'button secondary':'button'))}</article>`).join('')}</div></section>`;
+    return {hero, body:why+how+funds()+learning+indicators+ways+story_+faq()+other+closing+newsletter+bar};
   };
   let body='', donorHero='';
   if (key==='home') {
@@ -139,7 +148,7 @@ function render(lang, key) {
       transparency:group(t.legalLabel,legalBlock+p(t.recipient)+noticeBlock)+cards,
       privacy:`<section class="panel">${t.privacyText.map(p).join('')}${p('info@chanakfoundation.org')}</section>`,
       contact:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel" id="${pr}"><h2>${escape(t.titles[pr])}</h2>${p(t.application)}${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,t.apply,'button secondary')}</article>`).join('')}${programContact('panama')}${programContact('youth')}</div>${audiences}${newsletter}`,
-      donate:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel"><h2>${link(r[pr],t.titles[pr])}</h2>${p(t[pr])}${link(payment[pr],t.donate,'button')}</article>`).join('')}</div><section class="panel">${p(t.recipient)}${noticeBlock}</section>${newsletter}`,
+      donate:funds()+indicators+faq()+newsletter,
       terms:`<section class="panel">${p(t.recipient)}${p(t.deduction)}${link(r.privacy,t.titles.privacy)}</section>`,
       funding:fundingBody()+newsletter,
       confirmed:actions(link(r.home,'Chanak Foundation')),
@@ -166,12 +175,13 @@ function render(lang, key) {
   <meta name="description" content="${escape(key==='home'?homeCopy[lang].lead:description)}">
   ${privateRoute?'<meta name="robots" content="noindex">':''}
   <title>${escape(key==='home'?homeCopy[lang].title:title)} | Chanak Foundation</title>
-  ${key==='home'?`<meta property="og:type" content="website"><meta property="og:site_name" content="Chanak Foundation"><meta property="og:title" content="${escape(homeCopy[lang].title)}"><meta property="og:description" content="${escape(homeCopy[lang].lead)}"><meta property="og:url" content="${domain}${r[key]}"><meta property="og:image" content="${domain}/assets/og-home.jpg"><meta name="twitter:card" content="summary_large_image">`:''}
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Chanak Foundation"><meta property="og:title" content="${escape(key==='home'?homeCopy[lang].title:title)}"><meta property="og:description" content="${escape(key==='home'?homeCopy[lang].lead:description)}"><meta property="og:url" content="${domain}${r[key]}"><meta property="og:image" content="${domain}/assets/og-home.jpg"><meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'NGO',name:'Chanak Foundation',legalName:'Chanak TrainUp Education, Inc.',url:domain,logo:domain+'/assets/chanak_foundation_logo_transparent.png',email:'info@chanakfoundation.org',taxID:'36-5154011',nonprofitStatus:'https://schema.org/Nonprofit501c3',address:{'@type':'PostalAddress',streetAddress:'7901 4th St N, Ste 300',addressLocality:'St. Petersburg',addressRegion:'FL',postalCode:'33702',addressCountry:'US'}})}</script>
   <link rel="canonical" href="${domain}${r[key]}">
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=8">
+  <link rel="stylesheet" href="/assets/foundation.css?v=9">
   <script src="/assets/foundation.js?v=4" defer></script>
 </head>
 <body data-page="${key}">
