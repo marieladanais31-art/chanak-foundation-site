@@ -8,6 +8,7 @@ const storyCopy = require('./foundation-story');
 const programCopy = require('./foundation-programs');
 const pilotCopy = require('./foundation-pilot');
 const donorCopy = require('./foundation-donor');
+const stateCopy = require('./foundation-states');
 const output = path.join(__dirname, '..', 'public');
 const domain = 'https://chanakfoundation.org';
 const locales = ['en','es','ko','fr'];
@@ -100,6 +101,15 @@ function render(lang, key) {
     const closing=`<section class="dn-closing"><h2>${escape(a.closing)}</h2>${actions(link(payment.tarragona,a.give,'button'))}</section>`;
     return {hero, body:dnSection(a.twoTitle,dnCards(a.two))+dnSection(d.fl.learning,dnCards(d.model))+budget+pastors+calendar+storySection(story.tarragonaTitle,story.tarragona,'mariela')+indicators+closing+newsletter};
   };
+  const fundingBody = () => {
+    const f=stateCopy.text[lang];
+    const cards=`<div class="dn-grid">${stateCopy.states.map(([id,programName,label])=>`<article class="dn-card" data-state-card="${id}"><h2>${escape(label[lang])}</h2><p><strong>${escape(programName)}</strong></p>${p(f.note)}${id==='florida'?link(r.florida,t.titles.florida):''}</article>`).join('')}</div>`;
+    const select=`<label>${escape(f.state)}<select name="state_code" required><option value="">${escape(f.choose)}</option>${stateCopy.states.map(([id,,label])=>`<option value="${id}">${escape(label[lang])}</option>`).join('')}</select></label>`;
+    const form=interestForm('families','orientacion',f.form,f.formIntro)
+      .replace('<label class="check">',select+'<label class="check">')
+      .replace(encodeURIComponent(' · Florida Community Pilot'),'').replace(escape(pilot.consent),escape(f.consent));
+    return form+cards+`<p data-all-states hidden>${link(r.funding,f.all)}</p>`;
+  };
   let body='', donorHero='';
   if (kind(key)) {
     ({hero:donorHero, body}=donor());
@@ -117,14 +127,14 @@ function render(lang, key) {
       contact:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel" id="${pr}"><h2>${escape(t.titles[pr])}</h2>${p(t.application)}${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,t.apply,'button secondary')}</article>`).join('')}${programContact('panama')}${programContact('youth')}</div>${audiences}${newsletter}`,
       donate:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel"><h2>${link(r[pr],t.titles[pr])}</h2>${p(t[pr])}${link(payment[pr],t.donate,'button')}</article>`).join('')}</div><section class="panel">${p(t.recipient)}${noticeBlock}</section>${newsletter}`,
       terms:`<section class="panel">${p(t.recipient)}${p(t.deduction)}${link(r.privacy,t.titles.privacy)}</section>`,
-      funding:actions(link(r.florida,t.titles.florida),apply)+newsletter,
+      funding:fundingBody()+newsletter,
       confirmed:actions(link(r.home,'Chanak Foundation')),
       thanks:`<section class="panel">${p(t.noPayment)}${p(t.recipient)}${noticeBlock}</section>${actions(link(r.home,'Chanak Foundation'))}`,
     };
     body=bodies[key];
   }
   const privateRoute=key==='confirmed'||key==='thanks';
-  const description=program?.summary??(key==='home'?story.intro:key==='about'?story.summary:kind(key)?t[key]:t.texts[key]);
+  const description=program?.summary??(key==='home'?story.intro:key==='about'?story.summary:kind(key)?t[key]:key==='funding'?stateCopy.text[lang].intro:t.texts[key]);
   const heroPhoto={home:'team',about:'team',programs:'programs',panama:'panama'}[key];
   const heroActions=key==='florida'?projectFacts(key)+actions(link('#familias-esa',pilot.families,'button'),link('#iglesias',pilot.hosts,'button secondary'),link('#actividades',pilot.activities))
     :kind(key)?projectFacts(key)+actions(scholarshipLink,apply)
@@ -146,8 +156,8 @@ function render(lang, key) {
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=6">
-  <script src="/assets/foundation.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/foundation.css?v=7">
+  <script src="/assets/foundation.js?v=4" defer></script>
 </head>
 <body data-page="${key}">
 <a class="skip" href="#content">${escape(t.skip)}</a>
