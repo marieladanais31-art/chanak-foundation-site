@@ -218,3 +218,16 @@ body[data-page=home] .site-footer{padding-bottom:5rem}}
 .dn-faq details{background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem;margin-bottom:.7rem}
 .dn-faq summary{font-weight:750;cursor:pointer}.dn-faq p{margin:.7rem 0 0}
 .dn-card .actions{margin-top:1rem}
+
+.hero,.hero-opening,.hero-project{background:#07254a;color:#fff;border-bottom:0}
+.hero h1{font-family:Georgia,"Times New Roman",serif}
+.hero p:not(.eyebrow){color:#e3e9f2}.hero .eyebrow{color:#b5d95a}
+.hero .button.secondary{background:transparent;color:#fff;border:2px solid #fff}
+.hero .project-facts{color:#fff}
+.hero .story-photo figcaption{color:#42505a}
+.header-give{display:none}
+@media (max-width:1000px){.header-give{display:inline-block;margin-left:auto;padding:.4rem .9rem}}
+.dn-today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.dn-today div{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1.1rem}
+.dn-today strong{display:block;font:700 2rem/1.1 Georgia,serif;color:#07254a}
+@media (max-width:740px){.dn-today{grid-template-columns:repeat(2,minmax(0,1fr))}}

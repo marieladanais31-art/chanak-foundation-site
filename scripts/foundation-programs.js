@@ -56,7 +56,7 @@ module.exports = {
         ['Preparar la propuesta de financiación', 'Confirmar la sede anfitriona, los requisitos educativos aplicables, las medidas de protección de menores y el presupuesto de becas, materiales y conectividad antes de la apertura.'],
       ],
       outcomes: 'Se prevé medir la asistencia, la permanencia escolar, el avance en materias básicas y la finalización de proyectos comunitarios. Las metas se fijarán al confirmar la sede y el primer grupo.',
-      invitation: 'Si representas a una iglesia, organización comunitaria o entidad financiadora, puedes escribirnos para hablar del piloto. Usa los datos de contacto de un adulto y reserva los expedientes de estudiantes para una etapa posterior.',
+      invitation: 'Si representa a una iglesia, organización comunitaria o entidad financiadora, puede escribirnos para hablar del piloto. Use los datos de contacto de un adulto y reserve los expedientes de estudiantes para una etapa posterior.',
     },
     youth: {
       title: 'Programa Chanak de Preparación Laboral y Habilidades para la Vida de St. Cloud',

@@ -3,6 +3,9 @@
 // Relato de captación: problema, solución, formas de ayudar y preguntas de donantes.
 module.exports = {
   en: {
+    todayTitle: 'Where we are today', today: [['2018', 'The vision begins with churches in Panama'], ['5', 'students in the first school it inspired'], ['20', 'families interested in Tarragona'], ['$60,000', 'in published budgets for Florida and Tarragona']], todayNote: 'The new Microschools in Florida and Tarragona have not enrolled students yet.',
+    verifyTitle: 'Check our credentials yourself', verify: ['IRS tax-exempt organization search (EIN 36-5154011)', 'Florida corporation record (Sunbiz #N25000012528)', 'Florida charity registration (FDACS #CH84302)', 'Candid / GuideStar profile'], docs: 'Funders may request our IRS determination letter, budgets and reporting plan.', docsCta: 'Request documents',
+    reach: 'Write to us', reachText: 'Email info@chanakfoundation.org. Mailing address: 7901 4th St N, Ste 300, St. Petersburg, FL 33702.',
     titles: { florida: 'Florida: Christian Microschool and scholarships', tarragona: 'Tarragona, Spain: a Christian Microschool' },
     why: 'Why it matters',
     whyText: 'Many families want a Christian education and a small group where their child is known by name. Cost and distance stand in the way. A church building used during the week can change that.',
@@ -14,6 +17,9 @@ module.exports = {
     faq: [['Who receives my gift?', 'Chanak TrainUp Education, Inc., a Florida nonprofit with 501(c)(3) status (EIN 36-5154011).'], ['Is it tax-deductible?', 'In the United States, to the extent allowed by law. If you give from another country, check the tax rules there.'], ['Are the schools already open?', 'Not yet. The Florida pilot is in preparation and Tarragona plans to open in September 2027, subject to authorizations and a suitable site. Your gift helps make the opening possible.'], ['How do I know how funds are used?', 'Each project publishes its budget. We will report site readiness, scholarships awarded and spending against that budget.'], ['Will I get a receipt?', 'Write to info@chanakfoundation.org and we will send you a written receipt for your gift.']],
   },
   es: {
+    todayTitle: 'Dónde estamos hoy', today: [['2018', 'Nace la visión con iglesias en Panamá'], ['5', 'estudiantes en la primera escuela que inspiró'], ['20', 'familias interesadas en Tarragona'], ['$60,000', 'en presupuestos publicados para Florida y Tarragona']], todayNote: 'Las nuevas Microschools de Florida y Tarragona todavía no han matriculado estudiantes.',
+    verifyTitle: 'Compruebe usted mismo nuestras credenciales', verify: ['Buscador de entidades exentas del IRS (EIN 36-5154011)', 'Registro mercantil de Florida (Sunbiz #N25000012528)', 'Registro de entidad benéfica en Florida (FDACS #CH84302)', 'Perfil en Candid / GuideStar'], docs: 'Las fundaciones pueden pedir nuestra carta de determinación del IRS, los presupuestos y el plan de informes.', docsCta: 'Pedir documentos',
+    reach: 'Escríbanos', reachText: 'Correo: info@chanakfoundation.org. Dirección postal: 7901 4th St N, Ste 300, St. Petersburg, FL 33702.',
     titles: { florida: 'Florida: Microschool cristiana y becas', tarragona: 'Tarragona: una Microschool cristiana' },
     why: 'Por qué importa',
     whyText: 'Muchas familias quieren una educación cristiana y un grupo pequeño donde su hijo sea conocido por su nombre. El coste y la distancia lo impiden. Un edificio de iglesia usado entre semana puede cambiarlo.',
@@ -25,6 +31,9 @@ module.exports = {
     faq: [['¿Quién recibe mi donativo?', 'Chanak TrainUp Education, Inc., entidad sin fines de lucro de Florida con estatus 501(c)(3) (EIN 36-5154011).'], ['¿Es deducible?', 'En Estados Unidos, en la medida que permite la ley. Si dona desde otro país, consulte sus normas fiscales.'], ['¿Las escuelas ya están abiertas?', 'Todavía no. El piloto de Florida está en preparación y Tarragona prevé abrir en septiembre de 2027, sujeto a autorizaciones y a una sede adecuada. Su donativo ayuda a hacer posible la apertura.'], ['¿Cómo sé en qué se usa?', 'Cada proyecto publica su presupuesto. Informaremos de la preparación de la sede, las becas otorgadas y el gasto frente a ese presupuesto.'], ['¿Recibiré un recibo?', 'Escriba a info@chanakfoundation.org y le enviaremos un recibo escrito de su donativo.']],
   },
   ko: {
+    todayTitle: '현재 상황', today: [['2018', '파나마 교회들과 함께 비전 시작'], ['5', '그 비전으로 문을 연 첫 학교의 학생 수'], ['20', '타라고나에서 관심을 보인 가정'], ['$60,000', '플로리다와 타라고나의 공개 예산']], todayNote: '플로리다와 타라고나의 새 Microschool은 아직 학생을 등록하지 않았습니다.',
+    verifyTitle: '자격을 직접 확인하세요', verify: ['IRS 면세 단체 검색 (EIN 36-5154011)', '플로리다 법인 기록 (Sunbiz #N25000012528)', '플로리다 자선단체 등록 (FDACS #CH84302)', 'Candid / GuideStar 프로필'], docs: '후원 재단은 IRS 결정서, 예산, 보고 계획을 요청할 수 있습니다.', docsCta: '서류 요청',
+    reach: '문의하기', reachText: '이메일: info@chanakfoundation.org. 우편 주소: 7901 4th St N, Ste 300, St. Petersburg, FL 33702.',
     titles: { florida: '플로리다: 기독교 Microschool과 장학금', tarragona: '스페인 타라고나: 기독교 Microschool' },
     why: '왜 중요한가',
     whyText: '많은 가정이 기독교 교육과, 아이의 이름을 알아주는 작은 학습 그룹을 원합니다. 비용과 거리가 걸림돌입니다. 주중에 사용하는 교회 건물이 이를 바꿀 수 있습니다.',
@@ -36,6 +45,9 @@ module.exports = {
     faq: [['후원금은 누가 받나요?', '501(c)(3) 지위를 가진 플로리다 비영리 법인 Chanak TrainUp Education, Inc.입니다 (EIN 36-5154011).'], ['세금 공제가 되나요?', '미국에서는 법이 허용하는 범위에서 가능합니다. 다른 나라에서 후원하시면 해당 국가의 세법을 확인하세요.'], ['학교가 이미 열렸나요?', '아직 아닙니다. 플로리다 시범 사업은 준비 중이며, 타라고나는 인허가와 적합한 장소 확보를 전제로 2027년 9월 개교 예정입니다.'], ['사용 내역은 어떻게 알 수 있나요?', '각 프로젝트는 예산을 공개합니다. 장소 준비, 지급 장학금, 예산 대비 지출을 보고하겠습니다.'], ['영수증을 받나요?', 'info@chanakfoundation.org로 연락 주시면 후원 영수증을 서면으로 보내드립니다.']],
   },
   fr: {
+    todayTitle: 'Où nous en sommes', today: [['2018', 'La vision naît avec des Églises au Panama'], ['5', 'élèves dans la première école qu’elle a inspirée'], ['20', 'familles intéressées à Tarragone'], ['$60,000', 'de budgets publiés pour la Floride et Tarragone']], todayNote: 'Les nouvelles Microschools de Floride et de Tarragone n’ont pas encore inscrit d’élèves.',
+    verifyTitle: 'Vérifiez vous-même nos références', verify: ['Registre IRS des organismes exonérés (EIN 36-5154011)', 'Registre des sociétés de Floride (Sunbiz #N25000012528)', 'Enregistrement caritatif en Floride (FDACS #CH84302)', 'Profil Candid / GuideStar'], docs: 'Les fondations peuvent demander la lettre de détermination de l’IRS, les budgets et le plan de suivi.', docsCta: 'Demander les documents',
+    reach: 'Écrivez-nous', reachText: 'E-mail : info@chanakfoundation.org. Adresse postale : 7901 4th St N, Ste 300, St. Petersburg, FL 33702.',
     titles: { florida: 'Floride : Microschool chrétienne et bourses', tarragona: 'Tarragone : une Microschool chrétienne' },
     why: 'Pourquoi c’est important',
     whyText: 'Beaucoup de familles souhaitent une éducation chrétienne et un petit groupe où leur enfant est connu par son nom. Le coût et la distance les en empêchent. Un bâtiment d’Église utilisé en semaine peut changer cela.',
