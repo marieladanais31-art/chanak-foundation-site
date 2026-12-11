@@ -119,6 +119,12 @@ function render(lang, key) {
   const funds=()=>`<section class="dn-section" id="donar"><h2>${escape(h.choose)}</h2><div class="dn-funds">${fundCard('florida',h.fl,pic('fl-aula.webp',1600,892,donorCopy[lang].illustrative))}${fundCard('tarragona',h.ta,pic('tarragona-grupo.jpg',1560,444,h.caption,h.caption))}</div>${p(t.recipient)}${noticeBlock}</section>`;
   const faq=()=>`<section class="dn-section" id="faq"><h2>${escape(im.faqTitle)}</h2><div class="dn-faq">${im.faq.map(([q,a])=>`<details><summary>${escape(q)}</summary>${p(a)}</details>`).join('')}</div></section>`;
   const mail=subject=>`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(subject)}`;
+  const today=`<section class="dn-section"><h2>${escape(im.todayTitle)}</h2><div class="dn-today">${im.today.map(([a,b])=>`<div><strong>${escape(a)}</strong><span>${escape(b)}</span></div>`).join('')}</div>${p(im.todayNote)}</section>`;
+  const verifyUrls=['https://apps.irs.gov/app/eos/','https://search.sunbiz.org/Inquiry/CorporationSearch/ByName','https://csapp.fdacs.gov/CSPublicApp/CheckACharity/CheckACharity.aspx','https://www.guidestar.org/profile/36-5154011'];
+  const verify=`<section class="panel"><h2>${escape(im.verifyTitle)}</h2><ul class="indicator-list">${im.verify.map((x,i)=>`<li>${link(verifyUrls[i],x)}</li>`).join('')}</ul>${p(im.docs)}${actions(link(mail('Documents / Documentos'),im.docsCta,'button secondary'))}</section>`;
+  const reach=`<section class="panel"><h2>${escape(im.reach)}</h2>${p(im.reachText)}${actions(link(mail('Chanak Foundation'),'info@chanakfoundation.org','button'))}</section>`;
+  const giveBand=`<section class="dn-closing"><h2>${escape(h.closing)}</h2>${p(h.closingText)}${actions(link(payment.florida,h.fl.give,'button'),link(payment.tarragona,h.ta.give,'button'))}</section>`;
+  const giveSection=giveBand+p(t.recipient)+noticeBlock;
   const home = () => {
     const hero=`<section class="dn-hero"><div class="wrap"><div class="dn-split"><div><p class="dn-eyebrow">${escape(h.eyebrow)}</p><h1>${escape(h.headline)}</h1>${p(h.lead)}${actions(link('#donar',h.give,'button dn-big'),link(r.florida+'#iglesias',h.host,'button secondary'))}</div>${pic('fl-manos-lego.jpg',550,350,h.photo,h.photo,' dn-cover')}</div><ul class="dn-trust">${h.trust.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></section>`;
     const learning=`<section class="dn-section"><h2>${escape(h.learn)}</h2>${dnCards(donorCopy[lang].model)}</section>`;
@@ -142,12 +148,12 @@ function render(lang, key) {
       +group(pc.audiences,p(program.invitation)+emailProgram(key))+newsletter;
   } else {
     const bodies={
-      programs:cards+youthSection+steps(pc.purpose,pc.common)+audiences+newsletter,
-      about:timeline+leaders+faithSection+group(t.legalLabel,legalBlock+p(t.certification))+cards,
-      mission:faithSection+steps(pc.purpose,pc.common)+cards,impact:indicators+cards,
-      transparency:group(t.legalLabel,legalBlock+p(t.recipient)+noticeBlock)+cards,
+      programs:cards+youthSection+steps(pc.purpose,pc.common)+audiences+newsletter+giveSection,
+      about:timeline+leaders+faithSection+group(t.legalLabel,legalBlock+p(t.certification))+cards+giveSection,
+      mission:faithSection+steps(pc.purpose,pc.common)+cards+giveSection,impact:today+indicators+cards+giveSection,
+      transparency:group(t.legalLabel,legalBlock+p(t.recipient)+noticeBlock)+verify+cards+giveBand,
       privacy:`<section class="panel">${t.privacyText.map(p).join('')}${p('info@chanakfoundation.org')}</section>`,
-      contact:`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel" id="${pr}"><h2>${escape(t.titles[pr])}</h2>${p(t.application)}${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,t.apply,'button secondary')}</article>`).join('')}${programContact('panama')}${programContact('youth')}</div>${audiences}${newsletter}`,
+      contact:reach+`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel" id="${pr}"><h2>${escape(t.titles[pr])}</h2>${p(t.application)}${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,t.apply,'button secondary')}</article>`).join('')}${programContact('panama')}${programContact('youth')}</div>${audiences}${newsletter}`,
       donate:funds()+indicators+faq()+newsletter,
       terms:`<section class="panel">${p(t.recipient)}${p(t.deduction)}${link(r.privacy,t.titles.privacy)}</section>`,
       funding:fundingBody()+newsletter,
@@ -181,12 +187,12 @@ function render(lang, key) {
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=9">
+  <link rel="stylesheet" href="/assets/foundation.css?v=10">
   <script src="/assets/foundation.js?v=4" defer></script>
 </head>
 <body data-page="${key}">
 <a class="skip" href="#content">${escape(t.skip)}</a>
-<header class="site-header"><div class="wrap header"><a href="${r.home}" aria-label="Chanak Foundation"><img width="184" height="60" src="/assets/chanak_foundation_logo_transparent.png" alt="Chanak Foundation"></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>${escape(t.menu)}</button><nav class="main-nav" id="main-nav" aria-label="${escape(t.menu)}">${nav}</nav><nav class="language" aria-label="${escape(t.language)}">${langLinks}</nav></div></header>
+<header class="site-header"><div class="wrap header"><a href="${r.home}" aria-label="Chanak Foundation"><img width="184" height="60" src="/assets/chanak_foundation_logo_transparent.png" alt="Chanak Foundation"></a><a class="button header-give" href="${r.donate}">${escape(t.donate)}</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>${escape(t.menu)}</button><nav class="main-nav" id="main-nav" aria-label="${escape(t.menu)}">${nav}</nav><nav class="language" aria-label="${escape(t.language)}">${langLinks}</nav></div></header>
 <main id="content">${donorHero||`<section class="hero${key==='home'?' hero-opening':kind(key)||program?' hero-project':''}"><div class="wrap${heroPhoto?' hero-split':''}"><div><p class="eyebrow">${escape(program?.status??(key==='home'?pc.opening:'Chanak Foundation'))}</p><h1>${escape(title)}</h1>${p(description)}${heroActions}</div>${heroPhoto?photo(heroPhoto,true):''}</div></section>`}<div class="wrap content">${body}</div></main>
 <footer class="site-footer"><div class="wrap footer"><div>${legalBlock}</div><nav aria-label="${escape(t.legalLabel)}">${['about','mission','programs','privacy','transparency','terms','contact'].map(k=>link(r[k],k==='about'?story.nav:t.titles[k])).join('')}<button class="text-button" type="button" data-privacy-open>${escape(t.privacyOptions)}</button></nav></div></footer>
 <dialog id="privacy-choices" aria-label="${escape(t.privacyOptions)}"><p>${escape(t.privacyPrompt)}</p><form method="dialog" class="actions"><button class="button secondary" data-choice="declined">${escape(t.decline)}</button><button class="button" data-choice="granted">${escape(t.accept)}</button></form></dialog>

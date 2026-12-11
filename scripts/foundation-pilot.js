@@ -14,11 +14,11 @@ module.exports = {
   es: {
     statesTitle: '¿No está en Florida? Iglesias y grupos de familias de cualquier estado', statesText: 'El piloto y el presupuesto de esta página son para Florida. Las iglesias, ministerios y grupos de familias de cualquier estado de EE. UU. también pueden escribirnos para valorar abrir una Microschool. Los requisitos legales cambian según el estado y se revisan antes de empezar. Chanak es proveedor aprobado en programas de elección escolar y ESA de Florida, Arizona, Alabama, Utah, Wyoming, Carolina del Sur y New Hampshire; cada estado decide quién puede participar y cuándo. En los demás, la Microschool no cuenta con esos fondos.', statesCta: 'Cuéntenos de su grupo',
     families: 'Familias que ya usan ESA', hosts: 'Iglesias y entidades anfitrionas', activities: 'Ver las actividades previstas',
-    familyIntro: 'Si tu familia ya usa Step Up u otra beca educativa de Florida, cuéntanos qué apoyo necesitarías para participar en una Microschool local. Estas consultas nos ayudan a preparar el primer grupo y a identificar necesidades de becas puente.',
-    hostIntro: 'Ayúdanos a abrir una Microschool en tu comunidad. Si tu iglesia u organización puede ofrecer un espacio, reunir a las familias interesadas o colaborar en la preparación del piloto, cuéntanos cómo.',
+    familyIntro: 'Si su familia ya usa Step Up u otra beca educativa de Florida, cuéntenos qué apoyo necesitaría para participar en una Microschool local. Estas consultas nos ayudan a preparar el primer grupo y a identificar necesidades de becas puente.',
+    hostIntro: 'Ayúdenos a abrir una Microschool en su comunidad. Si su iglesia u organización puede ofrecer un espacio, reunir a las familias interesadas o colaborar en la preparación del piloto, cuéntenos cómo.',
     submit: 'Enviar mi interés a la Fundación', consent: 'Acepto que Chanak Foundation me contacte sobre este proyecto.',
-    received: 'Recibimos tu mensaje. La Fundación podrá contactarte por correo.',
-    failure: 'No se pudo enviar el mensaje. Escríbenos mediante el enlace de abajo.',
+    received: 'Recibimos su mensaje. La Fundación podrá contactarle por correo.',
+    failure: 'No se pudo enviar el mensaje. Escríbanos mediante el enlace de abajo.',
     email: 'Escribir a la Fundación',
   },
   ko: {
