@@ -11,6 +11,7 @@ const donorCopy = require('./foundation-donor');
 const stateCopy = require('./foundation-states');
 const homeCopy = require('./foundation-home');
 const impactCopy = require('./foundation-impact');
+const placesCopy = require('./foundation-places');
 const withTitles = (copy) => { for (const [code, extra] of Object.entries(impactCopy)) if (copy[code]) Object.assign(copy[code].titles, extra.titles); };
 withTitles(copy);
 const output = path.join(__dirname, '..', 'public');
@@ -107,7 +108,7 @@ function render(lang, key) {
   };
   const fundingBody = () => {
     const f=stateCopy.text[lang];
-    const cards=`<div class="dn-grid">${stateCopy.states.map(([id,programName,label])=>`<article class="dn-card" data-state-card="${id}"><h2>${escape(label[lang])}</h2><p><strong>${escape(programName)}</strong></p>${p(f.note)}${id==='florida'?link(r.florida,t.titles.florida):''}</article>`).join('')}</div>`;
+    const cards=`<div class="dn-grid">${stateCopy.states.map(([id,programName,label])=>`<article class="dn-card" data-state-card="${id}"><h2>${escape(label[lang])}</h2><p><strong>${escape(programName)}</strong></p>${p(f.note)}${id!=='florida'?actions(placeButton(id)):actions(link(payment.florida,homeCopy[lang].fl.give,'button'))}${id==='florida'?link(r.florida,t.titles.florida):''}</article>`).join('')}</div>`;
     const select=`<label>${escape(f.state)}<select name="state_code" required><option value="">${escape(f.choose)}</option>${stateCopy.states.map(([id,,label])=>`<option value="${id}">${escape(label[lang])}</option>`).join('')}</select></label>`;
     const form=interestForm('families','orientacion',f.form,f.formIntro)
       .replace('<label class="check">',select+'<label class="check">')
@@ -125,6 +126,10 @@ function render(lang, key) {
   const reach=`<section class="panel"><h2>${escape(im.reach)}</h2>${p(im.reachText)}${actions(link(mail('Chanak Foundation'),'info@chanakfoundation.org','button'))}</section>`;
   const giveBand=`<section class="dn-closing"><h2>${escape(h.closing)}</h2>${p(h.closingText)}${actions(link(payment.florida,h.fl.give,'button'),link(payment.tarragona,h.ta.give,'button'))}</section>`;
   const giveSection=giveBand+p(t.recipient)+noticeBlock;
+  const pl=placesCopy.text[lang];
+  const placeCard=([id,state,label])=>`<article class="dn-card" id="donar-${id}"><h3>${escape(label[lang])}</h3>${p(pl.status[state])}${actions(link(placesCopy.link,`${pl.give} ${label[lang]}`,'button'))}</article>`;
+  const places=`<section class="dn-section" id="destinos"><h2>${escape(pl.title)}</h2>${p(pl.intro)}<div class="dn-grid">${placesCopy.places.map(placeCard).join('')}</div></section>`;
+  const placeButton=id=>{const [,,label]=placesCopy.places.find(x=>x[0]===id); return link(placesCopy.link,`${pl.give} ${label[lang]}`,'button');};
   const home = () => {
     const hero=`<section class="dn-hero"><div class="wrap"><div class="dn-split"><div><p class="dn-eyebrow">${escape(h.eyebrow)}</p><h1>${escape(h.headline)}</h1>${p(h.lead)}${actions(link('#donar',h.give,'button dn-big'),link(r.florida+'#iglesias',h.host,'button secondary'))}</div>${pic('fl-manos-lego.jpg',550,350,h.photo,h.photo,' dn-cover')}</div><ul class="dn-trust">${h.trust.map(x=>`<li>${escape(x)}</li>`).join('')}</ul></div></section>`;
     const learning=`<section class="dn-section"><h2>${escape(h.learn)}</h2>${dnCards(donorCopy[lang].model)}</section>`;
@@ -136,7 +141,7 @@ function render(lang, key) {
     const how=`<section class="dn-section"><h2>${escape(im.how)}</h2><div class="dn-grid">${im.steps.map(([a,b],i)=>`<div class="dn-step"><strong>${i+1}</strong><h3>${escape(a)}</h3>${p(b)}</div>`).join('')}</div></section>`;
     const targets=['#donar',r.florida+'#iglesias',mail('Funder pack / Dossier')];
     const ways=`<section class="dn-section"><h2>${escape(im.ways)}</h2><div class="dn-grid">${im.wayList.map(([a,b,c],i)=>`<article class="dn-card"><h3>${escape(a)}</h3>${p(b)}${actions(link(targets[i],c,i?'button secondary':'button'))}</article>`).join('')}</div></section>`;
-    return {hero, body:why+how+funds()+learning+indicators+ways+story_+faq()+other+closing+newsletter+bar};
+    return {hero, body:why+how+funds()+places+learning+indicators+ways+story_+faq()+other+closing+newsletter+bar};
   };
   let body='', donorHero='';
   if (key==='home') {
@@ -154,22 +159,23 @@ function render(lang, key) {
       transparency:group(t.legalLabel,legalBlock+p(t.recipient)+noticeBlock)+verify+cards+giveBand,
       privacy:`<section class="panel">${t.privacyText.map(p).join('')}${p('info@chanakfoundation.org')}</section>`,
       contact:reach+`<div class="projects">${['florida','tarragona'].map(pr=>`<article class="panel" id="${pr}"><h2>${escape(t.titles[pr])}</h2>${p(t.application)}${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent('Application / Postulación — '+t.titles[pr])}`,t.apply,'button secondary')}</article>`).join('')}${programContact('panama')}${programContact('youth')}</div>${audiences}${newsletter}`,
-      donate:funds()+indicators+faq()+newsletter,
+      donate:funds()+places+indicators+faq()+newsletter,
       terms:`<section class="panel">${p(t.recipient)}${p(t.deduction)}${link(r.privacy,t.titles.privacy)}</section>`,
-      funding:fundingBody()+newsletter,
+      funding:fundingBody()+p(pl.intro)+p(t.recipient)+noticeBlock+newsletter,
       confirmed:actions(link(r.home,'Chanak Foundation')),
       thanks:`<section class="panel">${p(t.noPayment)}${p(t.recipient)}${noticeBlock}</section>${actions(link(r.home,'Chanak Foundation'))}`,
     };
     body=bodies[key];
   }
   const privateRoute=key==='confirmed'||key==='thanks';
+  if(key==='panama') body+=`<section class="panel">${p(pl.intro)}${actions(placeButton('panama'))}${p(t.recipient)}${noticeBlock}</section>`;
   const description=program?.summary??(key==='home'?story.intro:key==='about'?story.summary:kind(key)?t[key]:key==='funding'?stateCopy.text[lang].intro:t.texts[key]);
   const heroPhoto={home:'team',about:'team',programs:'programs',panama:'panama'}[key];
   const heroActions=key==='florida'?projectFacts(key)+actions(link('#familias-esa',pilot.families,'button'),link('#iglesias',pilot.hosts,'button secondary'),link('#actividades',pilot.activities))
     :kind(key)?projectFacts(key)+actions(scholarshipLink,apply)
     :key==='home'?actions(scholarshipLink,apply)
     :key==='programs'?actions(link('#projects',pc.projectsTitle,'button'),link('#youth',programs.trackTitle,'button secondary'))
-    :program?actions(emailProgram(key)):'';
+    :key==='panama'?actions(placeButton('panama'),emailProgram(key)):program?actions(emailProgram(key)):'';
   const navKeys=['about','mission','programs','impact','transparency','contact','donate'];
   const activeNav=program||kind(key)?'programs':key;
   const langLinks=locales.map(code=>`<a href="${routes[code][key]}" lang="${code}" hreflang="${code}"${code===lang?' aria-current="true"':''}>${names[code]}</a>`).join('');
@@ -187,7 +193,7 @@ function render(lang, key) {
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=10">
+  <link rel="stylesheet" href="/assets/foundation.css?v=11">
   <script src="/assets/foundation.js?v=4" defer></script>
 </head>
 <body data-page="${key}">
