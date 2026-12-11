@@ -108,7 +108,7 @@ function render(lang, key) {
   };
   const fundingBody = () => {
     const f=stateCopy.text[lang];
-    const cards=`<div class="dn-grid">${stateCopy.states.map(([id,programName,label])=>`<article class="dn-card" data-state-card="${id}"><h2>${escape(label[lang])}</h2><p><strong>${escape(programName)}</strong></p>${p(f.note)}${id!=='florida'?actions(placeButton(id)):actions(link(payment.florida,homeCopy[lang].fl.give,'button'))}${id==='florida'?link(r.florida,t.titles.florida):''}</article>`).join('')}</div>`;
+    const cards=`<div class="dn-grid">${stateCopy.states.map(([id,programName,label])=>`<article class="dn-card" data-state-card="${id}"><h2>${escape(label[lang])}</h2><p><strong>${escape(programName)}</strong></p>${p(f.note)}${id==='florida'?actions(link(payment.florida,homeCopy[lang].fl.give,'button')):placesCopy.places.some(x=>x[0]===id)?actions(placeButton(id)):''}${id==='florida'?link(r.florida,t.titles.florida):''}</article>`).join('')}</div>`;
     const select=`<label>${escape(f.state)}<select name="state_code" required><option value="">${escape(f.choose)}</option>${stateCopy.states.map(([id,,label])=>`<option value="${id}">${escape(label[lang])}</option>`).join('')}</select></label>`;
     const form=interestForm('families','orientacion',f.form,f.formIntro)
       .replace('<label class="check">',select+'<label class="check">')

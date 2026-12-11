@@ -1,6 +1,7 @@
 'use strict';
 
 // Destinos nuevos: un solo enlace de Stripe donde el donante elige el lugar.
+// Alabama, South Carolina y New Hampshire no se incluyen: la Fundación no está registrada allí para pedir donativos.
 module.exports = {
   link: 'https://buy.stripe.com/5kQ14oaZrdFzfvW2NQ67S0P',
   // [id, estado, nombres por idioma]
@@ -10,11 +11,8 @@ module.exports = {
     ['alicante', 'explore', { en: 'Alicante, Spain', es: 'Alicante', ko: '스페인 알리칸테', fr: 'Alicante, Espagne' }],
     ['india', 'review', { en: 'India', es: 'India', ko: '인도', fr: 'Inde' }],
     ['arizona', 'explore', { en: 'Arizona', es: 'Arizona', ko: '애리조나', fr: 'Arizona' }],
-    ['alabama', 'explore', { en: 'Alabama', es: 'Alabama', ko: '앨라배마', fr: 'Alabama' }],
     ['utah', 'explore', { en: 'Utah', es: 'Utah', ko: '유타', fr: 'Utah' }],
     ['wyoming', 'explore', { en: 'Wyoming', es: 'Wyoming', ko: '와이오밍', fr: 'Wyoming' }],
-    ['south-carolina', 'explore', { en: 'South Carolina', es: 'Carolina del Sur', ko: '사우스캐롤라이나', fr: 'Caroline du Sud' }],
-    ['new-hampshire', 'explore', { en: 'New Hampshire', es: 'New Hampshire', ko: '뉴햄프셔', fr: 'New Hampshire' }],
   ],
   text: {
     en: { title: 'Help us start in a new place', intro: 'These places do not have a published budget or an opening date yet. On the payment page, choose your location. If a project there cannot go ahead, your gift supports another Chanak Microschool.', give: 'Donate to', status: { open: 'In design · seeking partners', explore: 'Looking for a church and families', review: 'Under evaluation' } },
