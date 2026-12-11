@@ -199,3 +199,17 @@ dialog[open]{position:fixed;inset:auto 1rem 1rem auto;margin:0;box-shadow:0 12px
 
 .newsletter select{display:block;width:100%;padding:.65rem;margin-top:.35rem;font:inherit;border:1px solid var(--line);border-radius:.4rem;background:#fff;color:inherit}
 [data-state-card][hidden]{display:none}.dn-card h2{margin:0 0 .5rem;font-size:1.35rem}
+
+/* Portada para donantes */
+.button.dn-big{font-size:1.15rem;padding:1rem 1.8rem}
+.dn-trust{display:flex;flex-wrap:wrap;gap:.6rem 2rem;list-style:none;padding:1.4rem 0 0;margin:2.2rem 0 0;border-top:1px solid rgba(255,255,255,.25);font-weight:650}
+.dn-funds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1.4rem}
+.dn-fund{background:#fff;border:1px solid var(--line);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column}
+.dn-fund figure{margin:0}.dn-fund figure img{border-radius:0;height:15rem;object-fit:cover}.dn-fund figcaption{padding:0 1.4rem}
+.dn-fund>div{padding:1.2rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.dn-fund h3{font-family:Georgia,serif;font-size:1.7rem;margin:0}.dn-goal{font-weight:750;margin:.2rem 0 .6rem}
+.dn-fund .actions{margin-top:auto}
+.dn-bar{display:none}
+@media (max-width:740px){.dn-funds{grid-template-columns:1fr}.dn-fund figure img{height:11rem}
+.dn-bar{display:block;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:20;background:#b5d95a;color:#07254a;text-align:center;font-weight:800;padding:.9rem;border-radius:.7rem;text-decoration:none;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.3)}
+body[data-page=home] .site-footer{padding-bottom:5rem}}
