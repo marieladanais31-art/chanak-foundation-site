@@ -7,6 +7,7 @@ const projectCopy = require('./foundation-projects');
 const storyCopy = require('./foundation-story');
 const programCopy = require('./foundation-programs');
 const pilotCopy = require('./foundation-pilot');
+const donorCopy = require('./foundation-donor');
 const output = path.join(__dirname, '..', 'public');
 const domain = 'https://chanakfoundation.org';
 const locales = ['en','es','ko','fr'];
@@ -74,12 +75,34 @@ function render(lang, key) {
   const programContact = (id) => `<article class="panel" id="${id}"><h2>${link(r[id],programs[id].title)}</h2>${p(programs[id].invitation)}${emailProgram(id)}</article>`;
   const interestForm = (audience, id, heading, intro) => `<section class="panel newsletter" id="${id}"><h2>${escape(heading)}</h2>${p(intro)}<form action="/api/submit-orientation" method="post" data-interest="${audience}" data-received="${escape(pilot.received)}" data-failure="${escape(pilot.failure)}"><label>${escape(t.name)}<input name="guardian_name" autocomplete="name" required minlength="2" maxlength="100"></label><label>${escape(t.email)}<input name="guardian_email" autocomplete="email" type="email" required maxlength="120"></label><label class="trap" aria-hidden="true">Website<input name="website_hp" tabindex="-1" autocomplete="off"></label><input type="hidden" name="locale" value="${lang}"><label class="check"><input type="checkbox" name="consent_given" required><span>${escape(pilot.consent)} ${link(r.privacy,t.titles.privacy)}</span></label><button class="button" type="submit">${escape(pilot.submit)}</button><p class="feedback" role="status" aria-live="polite"></p></form>${link(`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(heading+' · Florida Community Pilot')}`,pilot.email)}</section>`;
   const pilotInterest = `<div class="projects">${interestForm('families','familias-esa',pilot.families,pilot.familyIntro)}${interestForm('hosts','iglesias',pilot.hosts,pilot.hostIntro)}</div>`;
-  let body='';
+  const pic = (name,w,h,caption,alt='',css='') => `<figure class="dn-photo${css}"><img src="/assets/${name}" width="${w}" height="${h}" alt="${escape(alt)}">${caption?`<figcaption>${escape(caption)}</figcaption>`:''}</figure>`;
+  const dnCards = items => `<div class="dn-grid">${items.map(([h,d])=>`<article class="dn-card"><h3>${escape(h)}</h3>${p(d)}</article>`).join('')}</div>`;
+  const dnFacts = items => `<div class="dn-facts">${items.map(([a,b])=>`<div><strong>${escape(a)}</strong><span>${escape(b)}</span></div>`).join('')}</div>`;
+  const dnSection = (title,content,id='') => `<section class="dn-section"${id?` id="${id}"`:''}><h2>${escape(title)}</h2>${content}</section>`;
+  const donor = () => {
+    const d=donorCopy[lang];
+    if (key==='florida') {
+      const f=d.fl;
+      const hero=`<section class="dn-hero"><div class="wrap"><div class="dn-split"><div><p class="dn-eyebrow">${escape(f.eyebrow)}</p><h1>${escape(f.headline)}</h1>${p(f.lead)}${actions(link(payment.florida,f.give,'button'),link('#familias-esa',pilot.families,'button secondary'),link('#iglesias',pilot.hosts,'button secondary'))}</div>${pic('fl-aula.webp',1600,892,d.illustrative,'',' dn-cover')}</div>${dnFacts(f.facts)}</div></section>`;
+      const states=group(pilot.statesTitle,p(pilot.statesText)+actions(link('#iglesias',pilot.statesCta,'button secondary')),'panel');
+      const budget=dnSection(f.choose,`<div class="dn-grid">${rows.florida.map((n,i)=>`<article class="dn-card"><strong class="dn-amount">${usd(n)}</strong>${p(t.flBudget[i])}</article>`).join('')}</div><p><strong>${escape(t.total)}: ${usd(totals.florida)}</strong></p>${p(t.floridaModel)}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}`,'budget');
+      const photos3=['fl-manos-lego.jpg','fl-manos-huerto.jpg','fl-mesa-aula.jpg'];
+      const sizes=[[550,350],[630,420],[1000,600]];
+      const learning=dnSection(f.learning,dnCards(d.model)+`<div class="dn-grid dn-gallery">${photos3.map((n,i)=>pic(n,...sizes[i],f.captions[i])).join('')}</div>${p(f.photoNote)}`);
+      return {hero, body:states+budget+learning+`<div id="actividades">${steps(pc.plan,pc.flSteps)}</div>`+indicators+pilotInterest+newsletter};
+    }
+    const a=d.ta;
+    const mail=`mailto:info@chanakfoundation.org?subject=${encodeURIComponent(a.pastorAsk+' · Tarragona')}`;
+    const hero=`<section class="dn-hero"><div class="wrap"><div class="dn-center"><p class="dn-eyebrow">${escape(a.eyebrow)}</p><h1>${escape(a.headline)}</h1>${p(a.lead)}${actions(link(payment.tarragona,a.give,'button'),link('#pastores',a.pastorCta,'button secondary'))}</div>${pic('tarragona-grupo.jpg',1560,444,a.group,a.group,' dn-wide')}${dnFacts(a.facts)}</div></section>`;
+    const budget=dnSection(a.budget,`<dl class="dn-rows">${rows.tarragona.map((n,i)=>`<div><dt>${escape(t.taBudget[i])}</dt><dd>${usd(n)}</dd></div>`).join('')}</dl>${p(t.tarragonaModel)}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}`,'budget');
+    const pastors=`<section class="dn-band dn-split" id="pastores"><div><h2>${escape(a.pastorTitle)}</h2>${p(a.pastorText)}${link(mail,a.pastorAsk,'button')}</div>${pic('team-church-spain-800.webp',800,523,story.church)}</section>`;
+    const calendar=dnSection(a.calendar,`<div class="dn-grid">${a.steps.map(([w,h,x])=>`<div class="dn-step"><strong>${escape(w)}</strong><h3>${escape(h)}</h3>${p(x)}</div>`).join('')}</div>`,'actividades');
+    const closing=`<section class="dn-closing"><h2>${escape(a.closing)}</h2>${actions(link(payment.tarragona,a.give,'button'))}</section>`;
+    return {hero, body:dnSection(a.twoTitle,dnCards(a.two))+dnSection(d.fl.learning,dnCards(d.model))+budget+pastors+calendar+storySection(story.tarragonaTitle,story.tarragona,'mariela')+indicators+closing+newsletter};
+  };
+  let body='', donorHero='';
   if (kind(key)) {
-    const labels=key==='florida'?t.flBudget:t.taBudget;
-    const table=`<div class="table-scroll"><table><caption>${escape(t.budget)}</caption><thead><tr><th scope="col">${escape(t.item)}</th><th scope="col">USD</th></tr></thead><tbody>${rows[key].map((n,i)=>`<tr><th scope="row">${escape(labels[i])}</th><td>${usd(n)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">${escape(t.total)}</th><td>${usd(totals[key])}</td></tr></tfoot></table></div>`;
-    body=(key==='florida'?group(pilot.statesTitle,p(pilot.statesText)+actions(link('#iglesias',pilot.statesCta,'button secondary')),'panel'):'')+`<div id="actividades">${steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)}</div>`+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+(key==='florida'?pilotInterest:'')+newsletter;
-    if (key==='tarragona') body=storySection(story.tarragonaTitle,story.tarragona,'church')+body;
+    ({hero:donorHero, body}=donor());
   } else if (program) {
     body=group(program.heading,p(program.detail))+`<div id="actividades">${steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)}</div>`+group(pc.tracking,p(program.outcomes))
       +group(pc.audiences,p(program.invitation)+emailProgram(key))+newsletter;
@@ -123,20 +146,20 @@ function render(lang, key) {
   ${locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${domain}${routes[l][key]}">`).join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${domain}${routes.en[key]}">
   <link rel="icon" href="/assets/chanak_logo_embedded.svg">
-  <link rel="stylesheet" href="/assets/foundation.css?v=5">
+  <link rel="stylesheet" href="/assets/foundation.css?v=6">
   <script src="/assets/foundation.js?v=3" defer></script>
 </head>
 <body data-page="${key}">
 <a class="skip" href="#content">${escape(t.skip)}</a>
 <header class="site-header"><div class="wrap header"><a href="${r.home}" aria-label="Chanak Foundation"><img width="184" height="60" src="/assets/chanak_foundation_logo_transparent.png" alt="Chanak Foundation"></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>${escape(t.menu)}</button><nav class="main-nav" id="main-nav" aria-label="${escape(t.menu)}">${nav}</nav><nav class="language" aria-label="${escape(t.language)}">${langLinks}</nav></div></header>
-<main id="content"><section class="hero${key==='home'?' hero-opening':kind(key)||program?' hero-project':''}"><div class="wrap${heroPhoto?' hero-split':''}"><div><p class="eyebrow">${escape(program?.status??(key==='home'?pc.opening:'Chanak Foundation'))}</p><h1>${escape(title)}</h1>${p(description)}${heroActions}</div>${heroPhoto?photo(heroPhoto,true):''}</div></section><div class="wrap content">${body}</div></main>
+<main id="content">${donorHero||`<section class="hero${key==='home'?' hero-opening':kind(key)||program?' hero-project':''}"><div class="wrap${heroPhoto?' hero-split':''}"><div><p class="eyebrow">${escape(program?.status??(key==='home'?pc.opening:'Chanak Foundation'))}</p><h1>${escape(title)}</h1>${p(description)}${heroActions}</div>${heroPhoto?photo(heroPhoto,true):''}</div></section>`}<div class="wrap content">${body}</div></main>
 <footer class="site-footer"><div class="wrap footer"><div>${legalBlock}</div><nav aria-label="${escape(t.legalLabel)}">${['about','mission','programs','privacy','transparency','terms','contact'].map(k=>link(r[k],k==='about'?story.nav:t.titles[k])).join('')}<button class="text-button" type="button" data-privacy-open>${escape(t.privacyOptions)}</button></nav></div></footer>
 <dialog id="privacy-choices" aria-label="${escape(t.privacyOptions)}"><p>${escape(t.privacyPrompt)}</p><form method="dialog" class="actions"><button class="button secondary" data-choice="declined">${escape(t.decline)}</button><button class="button" data-choice="granted">${escape(t.accept)}</button></form></dialog>
 </body></html>`;
 }
 
 fs.mkdirSync(path.join(output,'assets'),{recursive:true});
-for(const name of ['foundation.css','foundation.js','chanak_logo_embedded.svg','chanak_foundation_logo_transparent.png',...Object.values(photos).map(photo=>photo.name)]) fs.copyFileSync(path.join(__dirname,'..','assets',name),path.join(output,'assets',name));
+for(const name of ['foundation.css','foundation.js','chanak_logo_embedded.svg','chanak_foundation_logo_transparent.png',...Object.values(photos).map(photo=>photo.name),'fl-aula.webp','fl-manos-lego.jpg','fl-manos-huerto.jpg','fl-mesa-aula.jpg','tarragona-grupo.jpg']) fs.copyFileSync(path.join(__dirname,'..','assets',name),path.join(output,'assets',name));
 for(const lang of locales) {
   for(const [key,route] of Object.entries(routes[lang])) {
     const dir=path.join(output,route.slice(1)); fs.mkdirSync(dir,{recursive:true}); html(render(lang,key),path.join(dir,'index.html'));
