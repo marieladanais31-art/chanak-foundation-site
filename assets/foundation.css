@@ -213,3 +213,8 @@ dialog[open]{position:fixed;inset:auto 1rem 1rem auto;margin:0;box-shadow:0 12px
 @media (max-width:740px){.dn-funds{grid-template-columns:1fr}.dn-fund figure img{height:11rem}
 .dn-bar{display:block;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:20;background:#b5d95a;color:#07254a;text-align:center;font-weight:800;padding:.9rem;border-radius:.7rem;text-decoration:none;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.3)}
 body[data-page=home] .site-footer{padding-bottom:5rem}}
+
+.dn-why p{font-family:Georgia,serif;font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.45;max-width:52rem;margin:0}
+.dn-faq details{background:#fff;border:1px solid var(--line);border-radius:.7rem;padding:1rem 1.2rem;margin-bottom:.7rem}
+.dn-faq summary{font-weight:750;cursor:pointer}.dn-faq p{margin:.7rem 0 0}
+.dn-card .actions{margin-top:1rem}
