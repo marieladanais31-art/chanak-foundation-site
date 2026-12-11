@@ -78,7 +78,7 @@ function render(lang, key) {
   if (kind(key)) {
     const labels=key==='florida'?t.flBudget:t.taBudget;
     const table=`<div class="table-scroll"><table><caption>${escape(t.budget)}</caption><thead><tr><th scope="col">${escape(t.item)}</th><th scope="col">USD</th></tr></thead><tbody>${rows[key].map((n,i)=>`<tr><th scope="row">${escape(labels[i])}</th><td>${usd(n)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">${escape(t.total)}</th><td>${usd(totals[key])}</td></tr></tfoot></table></div>`;
-    body=`<div id="actividades">${steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)}</div>`+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+(key==='florida'?pilotInterest:'')+newsletter;
+    body=(key==='florida'?group(pilot.statesTitle,p(pilot.statesText)+actions(link('#iglesias',pilot.statesCta,'button secondary')),'panel'):'')+`<div id="actividades">${steps(pc.plan,key==='florida'?pc.flSteps:pc.taSteps)}</div>`+`<section class="panel" id="budget">${table}${p(t[key==='florida'?'floridaModel':'tarragonaModel'])}${actions(scholarshipLink,apply)}${p(t.recipient)}${noticeBlock}</section>`+indicators+(key==='florida'?pilotInterest:'')+newsletter;
     if (key==='tarragona') body=storySection(story.tarragonaTitle,story.tarragona,'church')+body;
   } else if (program) {
     body=group(program.heading,p(program.detail))+`<div id="actividades">${steps(key==='youth'?programs.youthPlan:pc.plan,program.plan)}</div>`+group(pc.tracking,p(program.outcomes))
