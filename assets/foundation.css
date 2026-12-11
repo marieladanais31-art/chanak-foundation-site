@@ -196,3 +196,6 @@ dialog[open]{position:fixed;inset:auto 1rem 1rem auto;margin:0;box-shadow:0 12px
 .dn-closing .actions{justify-content:center}.dn-closing .button{background:#07254a;color:#fff}
 .dn-step{border-top:4px solid #b5d95a;padding-top:1rem}.dn-step h3{margin:.3rem 0}.dn-step p{margin:0}
 @media (max-width:740px){.dn-split{grid-template-columns:1fr}.dn-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.newsletter select{display:block;width:100%;padding:.65rem;margin-top:.35rem;font:inherit;border:1px solid var(--line);border-radius:.4rem;background:#fff;color:inherit}
+[data-state-card][hidden]{display:none}.dn-card h2{margin:0 0 .5rem;font-size:1.35rem}

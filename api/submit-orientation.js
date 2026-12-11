@@ -43,6 +43,48 @@ async function saveFloridaInterest(payload) {
   }
 }
 
+// Aviso por correo a la Fundación mediante Brevo. Usa el remitente ya verificado
+// de la plantilla de confirmación del boletín.
+async function emailThroughBrevo(payload) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey || !payload.source_url) return false;
+  try {
+    if (new URL(payload.source_url).origin !== 'https://chanakfoundation.org') return false;
+    const templates = JSON.parse(process.env.BREVO_DOI_TEMPLATES || '{}');
+    const templateId = templates.es || templates.en;
+    if (!templateId) return false;
+    const headers = { 'api-key': apiKey, 'Content-Type': 'application/json' };
+    const template = await fetch(`https://api.brevo.com/v3/smtp/templates/${templateId}`, { headers, signal: AbortSignal.timeout(3000) });
+    if (!template.ok) { console.error('[Brevo Notice Error] template', template.status); return false; }
+    const sender = (await template.json()).sender?.email;
+    if (!sender) return false;
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        sender: { email: sender, name: 'Chanak Foundation' },
+        to: [{ email: 'info@chanakfoundation.org' }],
+        replyTo: { email: payload.guardian_email },
+        subject: `Nueva solicitud de orientación (${payload.state_code})`,
+        textContent: [
+          `Nombre: ${payload.guardian_name}`,
+          `Correo: ${payload.guardian_email}`,
+          `Estado: ${payload.state_code}`,
+          `Idioma: ${payload.locale}`,
+          `Página de origen: ${payload.source_url}`,
+          `Fecha y hora: ${payload.created_at}`
+        ].join('\n')
+      }),
+      signal: AbortSignal.timeout(3000)
+    });
+    if (!response.ok) console.error('[Brevo Notice Error]', response.status);
+    return response.ok;
+  } catch {
+    console.error('[Brevo Notice Error] Unable to send inquiry notice');
+    return false;
+  }
+}
+
 module.exports = async (req, res) => {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Credentials', true);
@@ -201,6 +243,8 @@ module.exports = async (req, res) => {
     } else {
       console.warn('[Resend Warning] RESEND_API_KEY not configured.');
     }
+
+    if (!emailDispatched) emailDispatched = await emailThroughBrevo(payload);
 
     const savedInBrevo = await brevoSaving;
     if (!savedInSupabase && !emailDispatched && !savedInBrevo) {

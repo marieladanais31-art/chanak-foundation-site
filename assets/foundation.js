@@ -101,6 +101,24 @@ if (form) {
   });
 }
 
+const stateSelect = document.querySelector('select[name="state_code"]');
+if (stateSelect) {
+  const showState = id => {
+    const known = [...stateSelect.options].some(option => option.value === id && id);
+    document.querySelectorAll('[data-state-card]').forEach(card => { card.hidden = known && card.dataset.stateCard !== id; });
+    const all = document.querySelector('[data-all-states]');
+    if (all) all.hidden = !known;
+    return known;
+  };
+  const requested = new URL(location.href).searchParams.get('estado');
+  if (requested && showState(requested)) {
+    stateSelect.value = requested;
+    const heading = document.querySelector('.hero h1');
+    if (heading) heading.textContent += ` · ${stateSelect.selectedOptions[0].textContent}`;
+  }
+  stateSelect.addEventListener('change', () => showState(stateSelect.value));
+}
+
 document.querySelectorAll('form[data-interest]').forEach(form => {
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -109,6 +127,7 @@ document.querySelectorAll('form[data-interest]').forEach(form => {
     const fields = Object.fromEntries(new FormData(form));
     const audience = form.dataset.interest;
     const source = new URL(location.pathname, location.origin);
+    if (fields.state_code) source.searchParams.set('estado', fields.state_code);
     source.searchParams.set('interest', audience);
     button.disabled = true;
     status.textContent = '';
@@ -118,7 +137,7 @@ document.querySelectorAll('form[data-interest]').forEach(form => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...fields,
-          state_code: 'florida',
+          state_code: fields.state_code || 'florida',
           preferred_language: fields.locale,
           consent_given: form.elements.consent_given.checked,
           source_url: source.href,
